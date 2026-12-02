@@ -75,7 +75,7 @@ explicitly authorized release action.
 This restores, builds, tests, and packs the explicit public package allowlist.
 The default Ledger package version is defined by `CanDoItAllPackageVersion`
 in `Directory.Build.props`. Override it for a candidate with
-`-Version 0.1.19-rc.1`. The adapter uses the SDK pinned in this repository and
+`-Version 0.3.0-rc.1`. The adapter uses the SDK pinned in this repository and
 writes to `artifacts/packages/<version>_<timestamp>` or an exact
 `-OutputDirectory`. The CI run attaches the same package set as `ledger-packages`.
 

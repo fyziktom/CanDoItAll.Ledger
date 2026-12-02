@@ -6,7 +6,7 @@
     <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
     <Deterministic>true</Deterministic>
     <CanDoItAllIpfsPackageVersion>0.1.18</CanDoItAllIpfsPackageVersion>
-    <CanDoItAllPackageVersion Condition="'$(CanDoItAllPackageVersion)' == ''">0.1.19</CanDoItAllPackageVersion>
+    <CanDoItAllPackageVersion Condition="'$(CanDoItAllPackageVersion)' == ''">0.3.0</CanDoItAllPackageVersion>
     <Version Condition="'$(Version)' == ''">$(CanDoItAllPackageVersion)</Version>
     <PackageVersion Condition="'$(PackageVersion)' == ''">$(Version)</PackageVersion>
     <Authors Condition="'$(Authors)' == ''">fyziktom</Authors>
