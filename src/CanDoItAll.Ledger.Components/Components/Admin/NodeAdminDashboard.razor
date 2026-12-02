@@ -51,7 +51,7 @@
             <Stack GapScale="LayoutGap.Medium">
                 <Grid ColumnsLg="2" ColumnTemplateLg="minmax(16rem, 1fr) minmax(16rem, 0.8fr)" Gap="LayoutGap.Medium" AlignItems="AlignItems.End">
                     <FormField Text="Search addresses">
-                        <TextBox @bind-Value="addressSearch"
+                        <TextInput @bind-Value="addressSearch"
                                  Immediate="true"
                                  Placeholder="Name, address, role, status..."
                                  aria-label="Search node addresses" />
@@ -80,7 +80,7 @@
                             <Stack GapScale="LayoutGap.XSmall">
                                 @foreach (NodeAdminTransactionSummary transaction in TransactionsFor(address).Take(2))
                                 {
-                                    <Button Look="ButtonLook.SheetCardGhost"
+                                    <Button Variant="Variant.Text"
                                             Class="w-full justify-start text-left"
                                             Click="@(() => OpenTransactionDetailsAsync(transaction))">
                                         <Split Breakpoint="LayoutBreakpoint.None"
@@ -103,7 +103,7 @@
                                 <Button Text="Transactions"
                                         Icon="receipt_long"
                                         Size="ButtonSize.Small"
-                                        ButtonStyle="ButtonStyle.Secondary"
+                                        Tone="ButtonTone.Secondary"
                                          Variant="Variant.Outlined"
                                          Click="@(() => FocusTransactions(address.Address))" />
                             </Cluster>
@@ -118,30 +118,32 @@
             <Stack GapScale="LayoutGap.Medium">
                 <Grid ColumnsLg="3" ColumnTemplateLg="minmax(16rem, 1.3fr) minmax(10rem, 0.7fr) minmax(10rem, 0.7fr)" Gap="LayoutGap.Medium" AlignItems="AlignItems.End">
                     <FormField Text="Search transactions">
-                        <TextBox @bind-Value="transactionSearch"
+                        <TextInput @bind-Value="transactionSearch"
                                  Immediate="true"
                                  Placeholder="Tx id, address, route, data..."
                                  aria-label="Search node transactions" />
                     </FormField>
                     <FormField Text="Kind">
-                        <DropDown TValue="string"
-                                  Data="KindOptions"
-                                  TextProperty="Text"
-                                  ValueProperty="Value"
-                                  Value="@selectedKind"
-                                  ValueChanged="@(value => selectedKind = value ?? AllFilter)"
-                                  Placeholder="All kinds"
-                                  aria-label="Filter node transactions by kind" />
+                        <SelectInput TValue="string"
+                                     Value="@selectedKind"
+                                     ValueChanged="@(value => selectedKind = value ?? AllFilter)"
+                                     aria-label="Filter node transactions by kind">
+                            <option value="" disabled>All kinds</option>
+                            @foreach (var choice in KindOptions) {
+                                <option value="@choice.Value">@choice.Text</option>
+                            }
+                        </SelectInput>
                     </FormField>
                     <FormField Text="Status">
-                        <DropDown TValue="string"
-                                  Data="StatusOptions"
-                                  TextProperty="Text"
-                                  ValueProperty="Value"
-                                  Value="@selectedStatus"
-                                  ValueChanged="@(value => selectedStatus = value ?? AllFilter)"
-                                  Placeholder="All statuses"
-                                  aria-label="Filter node transactions by status" />
+                        <SelectInput TValue="string"
+                                     Value="@selectedStatus"
+                                     ValueChanged="@(value => selectedStatus = value ?? AllFilter)"
+                                     aria-label="Filter node transactions by status">
+                            <option value="" disabled>All statuses</option>
+                            @foreach (var choice in StatusOptions) {
+                                <option value="@choice.Value">@choice.Text</option>
+                            }
+                        </SelectInput>
                     </FormField>
                 </Grid>
 

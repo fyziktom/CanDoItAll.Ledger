@@ -15,7 +15,7 @@
                 <SectionCard Title="Sign message" Description="Sign plaintext with the active account key.">
                     <Stack GapScale="LayoutGap.Medium">
                         <FormField Text="Message to sign">
-                            <TextArea Value="@signMessage"
+                            <TextAreaInput Value="@signMessage"
                                       ValueChanged="@((string value) => signMessage = value)"
                                       Rows="6"
                                       data-testid="message-security-sign-message" />
@@ -24,7 +24,7 @@
                             <PageHeaderActionButton Icon="draw"
                                                     Label="Sign message"
                                                     TooltipText="Sign message with the active account"
-                                                    ButtonStyle="ButtonStyle.Secondary"
+                                                    Tone="ButtonTone.Secondary"
                                                     Disabled="@(!CanUseSecurity)"
                                                     IsBusy="@signing"
                                                     Click="SignAsync"
@@ -43,13 +43,13 @@
                 <SectionCard Title="Verify signature" Description="Verify signature JSON against its original plaintext.">
                     <Stack GapScale="LayoutGap.Medium">
                         <FormField Text="Verification message">
-                            <TextArea Value="@verifyMessage"
+                            <TextAreaInput Value="@verifyMessage"
                                       ValueChanged="@((string value) => verifyMessage = value)"
                                       Rows="5"
                                       data-testid="message-security-verify-message" />
                         </FormField>
                         <FormField Text="Signature JSON">
-                            <TextArea Value="@signatureJson"
+                            <TextAreaInput Value="@signatureJson"
                                       ValueChanged="@((string value) => signatureJson = value)"
                                       Rows="7"
                                       data-testid="message-security-signature-json" />
@@ -80,12 +80,12 @@
                 <SectionCard Title="Encrypt for receiver" Description="Encrypt plaintext for another account.">
                     <Stack GapScale="LayoutGap.Medium">
                         <FormField Text="Receiver account">
-                            <TextBox Value="@receiverAccount"
+                            <TextInput Value="@receiverAccount"
                                      ValueChanged="@((string value) => receiverAccount = value)"
                                      data-testid="message-security-receiver" />
                         </FormField>
                         <FormField Text="Message to encrypt">
-                            <TextArea Value="@encryptMessage"
+                            <TextAreaInput Value="@encryptMessage"
                                       ValueChanged="@((string value) => encryptMessage = value)"
                                       Rows="7"
                                       data-testid="message-security-encrypt-message" />
@@ -94,7 +94,7 @@
                             <PageHeaderActionButton Icon="lock"
                                                     Label="Encrypt"
                                                     TooltipText="Encrypt for receiver"
-                                                    ButtonStyle="ButtonStyle.Secondary"
+                                                    Tone="ButtonTone.Secondary"
                                                     Disabled="@(!CanUseSecurity)"
                                                     IsBusy="@encrypting"
                                                     Click="EncryptAsync"
@@ -106,7 +106,7 @@
                 <SectionCard Title="Decrypt here" Description="Open encrypted message JSON with the active account.">
                     <Stack GapScale="LayoutGap.Medium">
                         <FormField Text="Encrypted message JSON">
-                            <TextArea Value="@encryptedJson"
+                            <TextAreaInput Value="@encryptedJson"
                                       ValueChanged="@((string value) => encryptedJson = value)"
                                       Rows="7"
                                       data-testid="message-security-encrypted-json" />
@@ -122,7 +122,7 @@
                                                     TestId="message-security-decrypt-button" />
                         </Cluster>
                         <FormField Text="Decrypted plaintext">
-                            <TextArea Value="@decryptedPlainText"
+                            <TextAreaInput Value="@decryptedPlainText"
                                       ReadOnly="true"
                                       Rows="4"
                                       data-testid="message-security-decrypted-plain" />
@@ -143,7 +143,7 @@
                 <SectionCard Title="Scan or paste payload" Description="Load an ownership payload from QR or pasted text.">
                     <Stack GapScale="LayoutGap.Medium">
                         <FormField Text="Ownership payload">
-                            <TextArea Value="@ownershipPayload"
+                            <TextAreaInput Value="@ownershipPayload"
                                       ValueChanged="@((string value) => ownershipPayload = value)"
                                       Rows="13"
                                       Placeholder="Scan a BO ownership QR code or paste a ticket ownership payload."
@@ -158,7 +158,7 @@
                             <PageHeaderActionButton Icon="fact_check"
                                                     Label="Verify ownership"
                                                     TooltipText="Verify scanned ownership payload"
-                                                    ButtonStyle="ButtonStyle.Secondary"
+                                                    Tone="ButtonTone.Secondary"
                                                     IsBusy="@ownershipBusy"
                                                     Disabled="@string.IsNullOrWhiteSpace(ownershipPayload)"
                                                     Click="VerifyOwnershipAsync"

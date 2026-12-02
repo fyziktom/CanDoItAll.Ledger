@@ -65,7 +65,7 @@
                 <details class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3">
                     <summary class="cursor-pointer font-semibold text-slate-700">Advanced state JSON</summary>
                     <FormField Text="State JSON" Class="mt-3">
-                        <TextArea Value="@ActiveDraft.StateJson"
+                        <TextAreaInput Value="@ActiveDraft.StateJson"
                                   ValueChanged="@(EventCallback.Factory.Create<string?>(this, SetStateJsonAsync))"
                                   Immediate="true"
                                   Rows="5"
@@ -87,7 +87,7 @@
         <Button Text="Back"
                 Icon="arrow_back"
                 Disabled="@(currentStep == 0)"
-                ButtonStyle="ButtonStyle.Secondary"
+                Tone="ButtonTone.Secondary"
                 Variant="Variant.Outlined"
                 Click="PreviousStep"
                 data-testid="bo-create-back" />
@@ -221,7 +221,7 @@
         string placeholder,
         string testId)
         => @<FormField Text="@label">
-            <TextBox Value="@value"
+            <TextInput Value="@value"
                      ValueChanged="@(EventCallback.Factory.Create<string?>(this, changed))"
                      Immediate="true"
                      Placeholder="@placeholder"

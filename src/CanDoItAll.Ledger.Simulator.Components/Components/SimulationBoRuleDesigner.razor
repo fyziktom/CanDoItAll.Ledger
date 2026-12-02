@@ -13,7 +13,7 @@
             <Actions>
                 <Button Text="Templates"
                         Icon="view_module"
-                        ButtonStyle="ButtonStyle.Secondary"
+                        Tone="ButtonTone.Secondary"
                         Variant="Variant.Outlined"
                         Size="ButtonSize.Small"
                         Click="@OpenTemplateCatalogueDialog"
@@ -23,7 +23,7 @@
     </ListHeader>
     <ListContent>
         <Stack GapScale="LayoutGap.Small" Class="w-full min-w-0">
-            <TextBox Value="@definitionSearch"
+            <TextInput Value="@definitionSearch"
                      ValueChanged="@(value => definitionSearch = value ?? string.Empty)"
                      Immediate="true"
                      Placeholder="Search objects and rules..."
@@ -119,7 +119,7 @@
     </ChildContent>
     <Footer>
         <Cluster JustifyContent="JustifyContent.End" Gap="LayoutGap.Small">
-            <Button Text="Close" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Click="@CloseTemplateCatalogueDialog" />
+            <Button Text="Close" Tone="ButtonTone.Secondary" Variant="Variant.Outlined" Click="@CloseTemplateCatalogueDialog" />
         </Cluster>
     </Footer>
 </Dialog>

@@ -18,7 +18,7 @@
                 <PanelCard Class="min-w-0">
                     <Stack GapScale="LayoutGap.Medium">
                         <TextBlock TextStyle="TextStyle.Subtitle1" Value="Payload" />
-                        <TextArea Value="@payload"
+                        <TextAreaInput Value="@payload"
                                   ValueChanged="@(value => payload = value ?? string.Empty)"
                                   Rows="12"
                                   Placeholder="Paste or scan a BO ownership payload."
@@ -27,7 +27,7 @@
                             <Button Text="Use selected BO"
                                     Icon="sync"
                                     Variant="Variant.Outlined"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Size="ButtonSize.Small"
                                     Click="ResetPayload" />
                             <QrScanButton Label="Scan ownership payload"
@@ -37,7 +37,7 @@
                                           TestId="cda-bo-verification-scan" />
                             <Button Text="Verify"
                                     Icon="verified"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Size="ButtonSize.Small"
                                     Click="VerifyAsync"
                                     data-testid="cda-bo-verification-run" />
@@ -83,7 +83,7 @@
         <Button Text="Close"
                 Icon="close"
                 Variant="Variant.Outlined"
-                ButtonStyle="ButtonStyle.Light"
+                Tone="ButtonTone.Default"
                 Size="ButtonSize.Small"
                 Click="CloseAsync" />
     </Footer>

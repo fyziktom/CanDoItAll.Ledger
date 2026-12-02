@@ -163,7 +163,7 @@
                                 else if (IsTextAttachment(decryptedAttachment))
                                 {
                                     <div data-testid="secure-message-decrypted-text">
-                                        <TextArea Value="@AttachmentTextPreview(decryptedAttachment)"
+                                        <TextAreaInput Value="@AttachmentTextPreview(decryptedAttachment)"
                                                   ReadOnly="true"
                                                   Rows="8" />
                                     </div>
@@ -193,20 +193,20 @@
             <div class="cda-secure-mail__panel-body" @key="composeRevision">
                 <Stack GapScale="LayoutGap.Small">
                     <FormField Text="To">
-                        <TextBox Value="@receiver"
+                        <TextInput Value="@receiver"
                                  ValueChanged="@(value => receiver = value ?? string.Empty)"
                                  Immediate="true"
                                  Placeholder="Address or saved contact"
                                  data-testid="secure-message-receiver" />
                     </FormField>
                     <FormField Text="Subject">
-                        <TextBox Value="@subject"
+                        <TextInput Value="@subject"
                                  ValueChanged="@(value => subject = value ?? string.Empty)"
                                  Immediate="true"
                                  data-testid="secure-message-subject" />
                     </FormField>
                     <FormField Text="Message">
-                        <TextArea Value="@body"
+                        <TextAreaInput Value="@body"
                                   ValueChanged="@(value => body = value ?? string.Empty)"
                                   Immediate="true"
                                   Rows="8"
@@ -234,7 +234,7 @@
                     <PageHeaderActionButton Icon="send"
                                             Label="Send secure message"
                                             TooltipText="Send secure message"
-                                            ButtonStyle="ButtonStyle.Secondary"
+                                            Tone="ButtonTone.Secondary"
                                             Disabled="@(!CanSend)"
                                             IsBusy="@sendBusy"
                                             Click="SendAsync"

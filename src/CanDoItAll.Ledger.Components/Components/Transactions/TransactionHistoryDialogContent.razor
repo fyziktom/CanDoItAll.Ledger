@@ -22,29 +22,31 @@
 
     <Grid ColumnsLg="3" Gap="LayoutGap.Small" AlignItems="AlignItems.End">
         <FormField Text="Search">
-            <TextBox @bind-Value="search" Immediate="true" Placeholder="Search tx id, address, kind..." aria-label="Search transactions" />
+            <TextInput @bind-Value="search" Immediate="true" Placeholder="Search tx id, address, kind..." aria-label="Search transactions" />
         </FormField>
 
         <FormField Text="Kind">
-            <DropDown TValue="string"
-                      Data="KindOptions"
-                      TextProperty="Text"
-                      ValueProperty="Value"
-                      Value="@selectedKind"
-                      ValueChanged="@(value => selectedKind = value ?? AllFilter)"
-                      Placeholder="All kinds"
-                      aria-label="Filter transaction kind" />
+            <SelectInput TValue="string"
+                         Value="@selectedKind"
+                         ValueChanged="@(value => selectedKind = value ?? AllFilter)"
+                         aria-label="Filter transaction kind">
+                <option value="" disabled>All kinds</option>
+                @foreach (var choice in KindOptions) {
+                    <option value="@choice.Value">@choice.Text</option>
+                }
+            </SelectInput>
         </FormField>
 
         <FormField Text="Status">
-            <DropDown TValue="string"
-                      Data="StatusOptions"
-                      TextProperty="Text"
-                      ValueProperty="Value"
-                      Value="@selectedStatus"
-                      ValueChanged="@(value => selectedStatus = value ?? AllFilter)"
-                      Placeholder="All statuses"
-                      aria-label="Filter transaction status" />
+            <SelectInput TValue="string"
+                         Value="@selectedStatus"
+                         ValueChanged="@(value => selectedStatus = value ?? AllFilter)"
+                         aria-label="Filter transaction status">
+                <option value="" disabled>All statuses</option>
+                @foreach (var choice in StatusOptions) {
+                    <option value="@choice.Value">@choice.Text</option>
+                }
+            </SelectInput>
         </FormField>
     </Grid>
     </Toolbar>

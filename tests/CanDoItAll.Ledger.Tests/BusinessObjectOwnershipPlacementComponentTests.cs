@@ -199,7 +199,7 @@ public sealed class BusinessObjectOwnershipPlacementComponentTests : BunitContex
         string testId,
         string expectedLabel)
     {
-        string label = home.Find($"[data-testid='{testId}'] .rz-button-text").TextContent.Trim();
+        string label = home.Find($"[data-testid='{testId}'] .ui-button__label").TextContent.Trim();
         Assert.Equal(expectedLabel, label);
     }
 

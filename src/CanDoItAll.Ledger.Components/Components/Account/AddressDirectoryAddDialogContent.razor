@@ -5,7 +5,7 @@
 
 <FormStack data-testid="cda-address-directory-add-dialog-content">
     <FormField Text="Display name">
-        <TextBox Value="@displayName"
+        <TextInput Value="@displayName"
                  ValueChanged="HandleDisplayNameChanged"
                  Immediate="true"
                  Placeholder="e.g., My exchange account"
@@ -15,7 +15,7 @@
     </FormField>
 
     <FormField Text="Ledger address">
-        <TextBox Value="@address"
+        <TextInput Value="@address"
                  ValueChanged="HandleAddressChanged"
                  Immediate="true"
                  Placeholder="cdia1..."
@@ -47,13 +47,13 @@
                 Icon="close"
                 Size="ButtonSize.Small"
                 Variant="Variant.Outlined"
-                ButtonStyle="ButtonStyle.Light"
+                Tone="ButtonTone.Default"
                 Disabled="@isSaving"
                 Click="CancelAsync" />
         <Button Text="Save address"
                 Icon="save"
                 Size="ButtonSize.Small"
-                ButtonStyle="ButtonStyle.Secondary"
+                Tone="ButtonTone.Secondary"
                 IsBusy="@isSaving"
                 Click="SaveAsync"
                 data-testid="cda-address-directory-add-save" />

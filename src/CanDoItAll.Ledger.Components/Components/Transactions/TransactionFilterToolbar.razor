@@ -2,12 +2,15 @@
 
 <Toolbar data-testid="cda-transaction-filter-toolbar">
     <ToolbarFields>
-        <TextBox @bind-Value="search" Placeholder="Search transaction id, address, or payload" aria-label="Search transactions" />
-        <DropDown TItem="string"
-                  Value="@status"
-                  ValueChanged="@((string value) => status = value)"
-                  Items="Statuses"
-                  aria-label="Transaction status" />
+        <TextInput @bind-Value="search" Placeholder="Search transaction id, address, or payload" aria-label="Search transactions" />
+        <SelectInput TValue="string"
+                     Value="@status"
+                     ValueChanged="@((string value) => status = value)"
+                     aria-label="Transaction status">
+            @foreach (var choice in Statuses) {
+                <option value="@choice">@choice</option>
+            }
+        </SelectInput>
     </ToolbarFields>
     <ToolbarActions>
         <Button Text="Apply" Icon="filter_alt" Variant="Variant.Outlined" />

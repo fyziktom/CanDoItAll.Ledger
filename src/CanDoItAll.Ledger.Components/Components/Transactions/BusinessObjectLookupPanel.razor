@@ -31,7 +31,7 @@
     @if (sourceMode != BusinessObjectSourceMode.Mine)
     {
         <FormField Text="@QueryLabel">
-            <TextBox Value="@query"
+            <TextInput Value="@query"
                      ValueChanged="@(EventCallback.Factory.Create<string?>(this, SetQuery))"
                      Immediate="true"
                      Placeholder="@QueryPlaceholder"

@@ -110,8 +110,8 @@ public sealed class AccountAppUiSourceContractTests
         Assert.Contains("@bind-Value=\"Session.PastedKeyPassword\"", home, StringComparison.Ordinal);
         Assert.True(home.Split("Immediate=\"true\"", StringSplitOptions.None).Length - 1 >= 14);
         Assert.Contains("<FormField", home, StringComparison.Ordinal);
-        Assert.Contains("<TextBox", home, StringComparison.Ordinal);
-        Assert.Contains("<TextArea", home, StringComparison.Ordinal);
+        Assert.Contains("<TextInput", home, StringComparison.Ordinal);
+        Assert.Contains("<TextAreaInput", home, StringComparison.Ordinal);
         Assert.Contains("<div data-testid=\"import-review\">", home, StringComparison.Ordinal);
         Assert.DoesNotContain("<SummaryTiles data-testid=", home, StringComparison.Ordinal);
         Assert.Contains("<Dialog IsOpen=\"true\"", home, StringComparison.Ordinal);

@@ -16,9 +16,9 @@
 
             <ToolbarActions Class="gap-1.5!">
                 <StatusBadge Text="@WizardModeLabel" Tone="info" />
-                <Button Text="Load Template" Icon="folder_open" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary" />
+                <Button Text="Load Template" Icon="folder_open" Size="ButtonSize.Small" Tone="ButtonTone.Secondary" />
                 <Button Text="Back" Icon="arrow_back" Size="ButtonSize.Small" Variant="Variant.Outlined" Disabled="@(currentStep == 1)" Click="@PreviousStep" />
-                <Button Text="@NextButtonText" Icon="@NextButtonIcon" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Secondary" Click="@NextStepAsync" />
+                <Button Text="@NextButtonText" Icon="@NextButtonIcon" Size="ButtonSize.Small" Tone="ButtonTone.Secondary" Click="@NextStepAsync" />
             </ToolbarActions>
         </ToolbarRow>
     </Toolbar>
@@ -92,7 +92,7 @@
                                         Icon="delete"
                                         Size="ButtonSize.Small"
                                         Variant="Variant.Outlined"
-                                        ButtonStyle="ButtonStyle.Danger"
+                                        Tone="ButtonTone.Danger"
                                         Click="@(() => RemoveDataItem(itemIndex))"
                                         aria-label="@($"Remove {item.Name}")"
                                         data-item-name="@item.Name"
@@ -151,16 +151,17 @@
                 <Grid ColumnsLg="2" Gap="LayoutGap.Small">
                     <Stack GapScale="LayoutGap.Small" Class="min-w-0">
                         <FormField Text="Type">
-                            <DropDown TValue="string"
-                                      Data="ObjectTypeOptions"
-                                      TextProperty="Text"
-                                      ValueProperty="Value"
-                                      Value="@selectedObjectType"
-                                      ValueChanged="SelectObjectType"
-                                      aria-label="BusinessObject type" />
+                            <SelectInput TValue="string"
+                                         Value="@selectedObjectType"
+                                         ValueChanged="SelectObjectType"
+                                         aria-label="BusinessObject type">
+                                @foreach (var choice in ObjectTypeOptions) {
+                                    <option value="@choice.Value">@choice.Text</option>
+                                }
+                            </SelectInput>
                         </FormField>
                         <FormField Text="Name">
-                            <TextBox Value="@name" ValueChanged="@(value => name = value ?? string.Empty)" Immediate="true" aria-label="BusinessObject name" />
+                            <TextInput Value="@name" ValueChanged="@(value => name = value ?? string.Empty)" Immediate="true" aria-label="BusinessObject name" />
                         </FormField>
                         <FormField Text="Tags">
                             <TagEditor Value="@tagValues"
@@ -177,7 +178,7 @@
                             }
                         </Cluster>
                         <FormField Text="Short description">
-                            <TextBox Value="@description" ValueChanged="@(value => description = value ?? string.Empty)" Immediate="true" aria-label="BusinessObject description" />
+                            <TextInput Value="@description" ValueChanged="@(value => description = value ?? string.Empty)" Immediate="true" aria-label="BusinessObject description" />
                         </FormField>
                         @if (IsTicketSelected)
                         {
@@ -198,7 +199,7 @@
                                     <Button Text="Select Event"
                                             Icon="travel_explore"
                                             Size="ButtonSize.Small"
-                                            ButtonStyle="ButtonStyle.Secondary"
+                                            Tone="ButtonTone.Secondary"
                                             Click="OpenTicketEventPickerAsync"
                                             data-testid="cda-ticket-select-event" />
                                 </Cluster>
@@ -228,14 +229,15 @@
                                             </FormField>
                                         }
                                         <FormField Text="Recipients">
-                                            <DropDown TValue="string"
-                                                      Data="@RecipientModeOptions"
-                                                      TextProperty="Text"
-                                                      ValueProperty="Value"
-                                                      Value="@recipientMode"
-                                                      ValueChanged="SelectRecipientMode"
-                                                      aria-label="Ticket multimint recipients"
-                                                      data-testid="cda-ticket-multimint-recipient-mode" />
+                                            <SelectInput TValue="string"
+                                                         Value="@recipientMode"
+                                                         ValueChanged="SelectRecipientMode"
+                                                         aria-label="Ticket multimint recipients"
+                                                         data-testid="cda-ticket-multimint-recipient-mode">
+                                                @foreach (var choice in RecipientModeOptions) {
+                                                    <option value="@choice.Value">@choice.Text</option>
+                                                }
+                                            </SelectInput>
                                         </FormField>
                                     </Grid>
                                     @if (IsSubAccountRecipientMode)
@@ -249,14 +251,15 @@
                                             }
                                             else
                                             {
-                                                <DropDown TValue="string"
-                                                          Data="@SubAccountOptions"
-                                                          TextProperty="Text"
-                                                          ValueProperty="Value"
-                                                          Value="@selectedSubAccountAddress"
-                                                          ValueChanged="SelectSubAccountAddress"
-                                                          aria-label="Ticket multimint subaccount"
-                                                          data-testid="cda-ticket-multimint-subaccount" />
+                                                <SelectInput TValue="string"
+                                                             Value="@selectedSubAccountAddress"
+                                                             ValueChanged="SelectSubAccountAddress"
+                                                             aria-label="Ticket multimint subaccount"
+                                                             data-testid="cda-ticket-multimint-subaccount">
+                                                    @foreach (var choice in SubAccountOptions) {
+                                                        <option value="@choice.Value">@choice.Text</option>
+                                                    }
+                                                </SelectInput>
                                             }
                                         </FormField>
                                     }
@@ -271,14 +274,15 @@
                                             }
                                             else
                                             {
-                                                <DropDown TValue="string"
-                                                          Data="@AddressBookOptions"
-                                                          TextProperty="Text"
-                                                          ValueProperty="Value"
-                                                          Value="@selectedAddressBookAddress"
-                                                          ValueChanged="SelectAddressBookAddress"
-                                                          aria-label="Ticket multimint address book"
-                                                          data-testid="cda-ticket-multimint-address-book" />
+                                                <SelectInput TValue="string"
+                                                             Value="@selectedAddressBookAddress"
+                                                             ValueChanged="SelectAddressBookAddress"
+                                                             aria-label="Ticket multimint address book"
+                                                             data-testid="cda-ticket-multimint-address-book">
+                                                    @foreach (var choice in AddressBookOptions) {
+                                                        <option value="@choice.Value">@choice.Text</option>
+                                                    }
+                                                </SelectInput>
                                             }
                                             <PageHeaderActionButton Icon="contacts"
                                                                     Label="Directory"
@@ -291,7 +295,7 @@
                                     else if (IsManualRecipientMode)
                                     {
                                         <FormField Text="Recipient addresses">
-                                            <TextArea Value="@recipientListText"
+                                            <TextAreaInput Value="@recipientListText"
                                                       ValueChanged="@(value => recipientListText = value ?? string.Empty)"
                                                       Immediate="true"
                                                       Rows="4"
@@ -310,7 +314,7 @@
                     </Stack>
                     <Stack GapScale="LayoutGap.Small" Class="min-w-0">
                         <FormField Text="Long description">
-                            <TextArea Value="@text" ValueChanged="@(value => text = value ?? string.Empty)" Immediate="true" Rows="10" aria-label="BusinessObject text" />
+                            <TextAreaInput Value="@text" ValueChanged="@(value => text = value ?? string.Empty)" Immediate="true" Rows="10" aria-label="BusinessObject text" />
                         </FormField>
                         @if (SelectedDefinition.Fields.Count > 0)
                         {
@@ -320,7 +324,7 @@
                                     <FormField Text="@field.Label">
                                         @if (IsAutoMintAuthorField(field))
                                         {
-                                            <TextBox Value="@FieldValue(field.Key)"
+                                            <TextInput Value="@FieldValue(field.Key)"
                                                      ReadOnly="true"
                                                      aria-label="@field.Label"
                                                      data-testid="@AutoFieldTestId(field.Key)" />
@@ -337,18 +341,19 @@
                                         else if (HasFieldOptions(field))
                                         {
                                             <div data-testid="@DropdownFieldTestId(field.Key)">
-                                                <DropDown TValue="string"
-                                                          Data="@FieldOptions(field)"
-                                                          TextProperty="Text"
-                                                          ValueProperty="Value"
-                                                          Value="@FieldValue(field.Key)"
-                                                          ValueChanged="@(value => SetFieldValue(field.Key, value))"
-                                                          aria-label="@field.Label" />
+                                                <SelectInput TValue="string"
+                                                             Value="@FieldValue(field.Key)"
+                                                             ValueChanged="@(value => SetFieldValue(field.Key, value))"
+                                                             aria-label="@field.Label">
+                                                    @foreach (var choice in FieldOptions(field)) {
+                                                        <option value="@choice.Value">@choice.Text</option>
+                                                    }
+                                                </SelectInput>
                                             </div>
                                         }
                                         else if (field.Kind == BusinessObjectFieldKind.LongText)
                                         {
-                                            <TextArea Value="@FieldValue(field.Key)"
+                                            <TextAreaInput Value="@FieldValue(field.Key)"
                                                       ValueChanged="@(value => SetFieldValue(field.Key, value))"
                                                       Immediate="true"
                                                       Rows="4"
@@ -356,7 +361,7 @@
                                         }
                                         else
                                         {
-                                            <TextBox Value="@FieldValue(field.Key)"
+                                            <TextInput Value="@FieldValue(field.Key)"
                                                      ValueChanged="@(value => SetFieldValue(field.Key, value))"
                                                      Immediate="true"
                                                      Placeholder="@field.Placeholder"
@@ -436,14 +441,14 @@
                         <Cluster Gap="LayoutGap.XSmall" Wrap="FlexWrap.Wrap" Class="cda-bo-finish-actions">
                             <Button Text="@StageButtonText"
                                     Icon="receipt_long"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Disabled="@(!CanStageSelectedAsset)"
                                     Click="StageBusinessObjectAsync" />
                             <Button Text="Preview Details"
                                     Icon="info"
                                     Size="ButtonSize.Small"
                                     Variant="Variant.Outlined"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Click="OpenFinishDetailsAsync"
                                     data-testid="bo-finish-preview-details" />
                         </Cluster>

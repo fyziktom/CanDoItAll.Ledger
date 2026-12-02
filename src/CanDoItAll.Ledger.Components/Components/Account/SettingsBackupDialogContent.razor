@@ -13,11 +13,11 @@
                 <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch">
                     <Button Text="Create export"
                             Icon="download"
-                            ButtonStyle="ButtonStyle.Secondary"
+                            Tone="ButtonTone.Secondary"
                             Size="ButtonSize.Small"
                             Click="ExportAsync"
                             data-testid="cda-settings-backup-export" />
-                    <TextArea Value="@exportJson"
+                    <TextAreaInput Value="@exportJson"
                               ValueChanged="@(value => exportJson = value ?? string.Empty)"
                               Rows="14"
                               Placeholder="Export JSON appears here."
@@ -28,7 +28,7 @@
             <SectionCard Title="Import"
                          Description="Preview a backup, choose the sections to restore, and resolve existing values explicitly.">
                 <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch">
-                    <TextArea Value="@importJson"
+                    <TextAreaInput Value="@importJson"
                               ValueChanged="@(value => importJson = value ?? string.Empty)"
                               Rows="8"
                               Placeholder="Paste settings backup JSON."
@@ -38,13 +38,13 @@
                         <Button Text="Preview"
                                 Icon="visibility"
                                 Variant="Variant.Outlined"
-                                ButtonStyle="ButtonStyle.Secondary"
+                                Tone="ButtonTone.Secondary"
                                 Size="ButtonSize.Small"
                                 Click="PreviewAsync"
                                 data-testid="cda-settings-backup-preview" />
                         <Button Text="Import selected"
                                 Icon="restore"
-                                ButtonStyle="ButtonStyle.Secondary"
+                                Tone="ButtonTone.Secondary"
                                 Size="ButtonSize.Small"
                                 Disabled="@(!CanImport)"
                                 Click="ImportAsync"
@@ -52,13 +52,14 @@
                     </Cluster>
 
                     <FormField Text="Conflict strategy">
-                        <DropDown TValue="SettingsImportConflictStrategy"
-                                  Data="StrategyOptions"
-                                  TextProperty="Text"
-                                  ValueProperty="Value"
-                                  Value="@strategy"
-                                  ValueChanged="@((SettingsImportConflictStrategy value) => strategy = value)"
-                                  aria-label="Import conflict strategy" />
+                        <SelectInput TValue="SettingsImportConflictStrategy"
+                                     Value="@strategy"
+                                     ValueChanged="@((SettingsImportConflictStrategy value) => strategy = value)"
+                                     aria-label="Import conflict strategy">
+                            @foreach (var choice in StrategyOptions) {
+                                <option value="@choice.Value">@choice.Text</option>
+                            }
+                        </SelectInput>
                     </FormField>
 
                     <Stack GapScale="LayoutGap.Small">
@@ -89,7 +90,7 @@
         <Button Text="Close"
                 Icon="close"
                 Variant="Variant.Outlined"
-                ButtonStyle="ButtonStyle.Light"
+                Tone="ButtonTone.Default"
                 Size="ButtonSize.Small"
                 Click="CloseAsync" />
     </Cluster>

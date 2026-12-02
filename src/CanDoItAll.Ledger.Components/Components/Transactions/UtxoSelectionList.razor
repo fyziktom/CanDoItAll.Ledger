@@ -14,7 +14,7 @@
     </Toolbar>
 
     <FormField Text="Search UTXOs">
-        <TextBox Value="@filter"
+        <TextInput Value="@filter"
                  ValueChanged="@(EventCallback.Factory.Create<string?>(this, value => filter = value ?? string.Empty))"
                  Immediate="true"
                  Placeholder="Transaction ID, outpoint, address, or amount"

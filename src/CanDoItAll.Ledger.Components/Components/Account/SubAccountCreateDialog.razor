@@ -11,14 +11,14 @@
     <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch">
         <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
             <FormField Text="Subaccount name">
-                <TextBox @bind-Value="name" Placeholder="Treasury approval" />
+                <TextInput @bind-Value="name" Placeholder="Treasury approval" />
             </FormField>
             <FormField Text="Initial label">
-                <TextBox @bind-Value="label" Placeholder="Operations approval" />
+                <TextInput @bind-Value="label" Placeholder="Operations approval" />
             </FormField>
         </Grid>
         <FormField Text="Parent address">
-            <TextBox Value="@ParentAddress.Value" ReadOnly="true" />
+            <TextInput Value="@ParentAddress.Value" ReadOnly="true" />
         </FormField>
     </Stack>
 </DialogScaffold>

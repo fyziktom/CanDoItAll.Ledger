@@ -82,8 +82,8 @@ public sealed class BusinessObjectSelectionGridTests : BunitContext
 
         Assert.Equal("false", allTags.GetAttribute("aria-pressed"));
         Assert.Equal("true", purchaseTag.GetAttribute("aria-pressed"));
-        Assert.True(purchaseTag.ClassList.Contains("cda-button--filled"));
-        Assert.True(allTags.ClassList.Contains("cda-button--outlined"));
+        Assert.True(purchaseTag.ClassList.Contains("ui-button--filled"));
+        Assert.True(allTags.ClassList.Contains("ui-button--outlined"));
     }
 
     [Fact]

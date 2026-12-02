@@ -22,15 +22,16 @@
                       AlignItems="AlignItems.Stretch">
                     <FormSection Title="Issuing authority" Description="The namespace controls which token identifiers this account may create.">
                         <FormField Text="Namespace">
-                            <DropDown TValue="string"
-                                      Data="AuthorityOptions"
-                                      TextProperty="Text"
-                                      ValueProperty="Value"
-                                      Value="@selectedAuthorityKey"
-                                      ValueChanged="@(value => selectedAuthorityKey = value)"
-                                      Placeholder="Select namespace"
-                                      aria-label="Token namespace"
-                                      data-testid="token-creation-namespace" />
+                            <SelectInput TValue="string"
+                                         Value="@selectedAuthorityKey"
+                                         ValueChanged="@(value => selectedAuthorityKey = value)"
+                                         aria-label="Token namespace"
+                                         data-testid="token-creation-namespace">
+                                <option value="" disabled>Select namespace</option>
+                                @foreach (var choice in AuthorityOptions) {
+                                    <option value="@choice.Value">@choice.Text</option>
+                                }
+                            </SelectInput>
                         </FormField>
                     </FormSection>
 
@@ -58,7 +59,7 @@
                 <FormSection Title="Token definition" Description="Use a concise name and enter the initial supply to mint.">
                     <Grid ColumnTemplateLg="minmax(14rem,1fr) minmax(10rem,.55fr)" Gap="LayoutGap.Medium">
                         <FormField Text="Token name">
-                            <TextBox Value="@tokenName"
+                            <TextInput Value="@tokenName"
                                      ValueChanged="@(value => tokenName = value ?? string.Empty)"
                                      Immediate="true"
                                      Placeholder="voucher"
@@ -66,7 +67,7 @@
                                      data-testid="token-creation-name" />
                         </FormField>
                         <FormField Text="Initial supply">
-                            <TextBox Value="@tokenAmount"
+                            <TextInput Value="@tokenAmount"
                                      ValueChanged="@(value => tokenAmount = value ?? string.Empty)"
                                      Immediate="true"
                                      Placeholder="1000"
@@ -74,7 +75,7 @@
                                      data-testid="token-creation-amount" />
                         </FormField>
                         <FormField Text="Description">
-                            <TextArea Value="@description"
+                            <TextAreaInput Value="@description"
                                       ValueChanged="@(value => description = value ?? string.Empty)"
                                       Immediate="true"
                                       Rows="4"
@@ -140,14 +141,14 @@
             <Button Text="Cancel"
                     Icon="close"
                     Variant="Variant.Outlined"
-                    ButtonStyle="ButtonStyle.Secondary"
+                    Tone="ButtonTone.Secondary"
                     Click="CancelAsync"
                     data-testid="token-creation-cancel" />
             <Button Text="Back"
                     Icon="arrow_back"
                     Disabled="@(currentStep == 0)"
                     Variant="Variant.Outlined"
-                    ButtonStyle="ButtonStyle.Secondary"
+                    Tone="ButtonTone.Secondary"
                     Click="PreviousStep"
                     data-testid="token-creation-back" />
         </Cluster>

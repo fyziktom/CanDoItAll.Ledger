@@ -175,8 +175,8 @@
 
     private RenderFragment HeaderActions => @<Cluster Gap="LayoutGap.Small">
         <Button Text="Refresh" Icon="refresh" Variant="Variant.Outlined" IsBusy="isBusy" Click="@RefreshAsync" />
-        <Button Text="Run demo" Icon="play_arrow" ButtonStyle="ButtonStyle.Info" IsBusy="isBusy" Click="@RunDemoAsync" />
-        <Button Text="Reset ledger" Icon="restart_alt" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Outlined" IsBusy="isBusy" Click="@ResetLedgerAsync" />
+        <Button Text="Run demo" Icon="play_arrow" Tone="ButtonTone.Info" IsBusy="isBusy" Click="@RunDemoAsync" />
+        <Button Text="Reset ledger" Icon="restart_alt" Tone="ButtonTone.Danger" Variant="Variant.Outlined" IsBusy="isBusy" Click="@ResetLedgerAsync" />
         @if (HostOptions.UsesCookieUiAuth)
         {
             <Button Text="Account" Icon="manage_accounts" Href="/Account/Manage" Variant="Variant.Outlined" />
@@ -187,7 +187,7 @@
         ? @<form action="/Account/Logout" method="post" data-testid="node-menu-logout-form">
             <AntiforgeryToken />
             <input type="hidden" name="returnUrl" value="" />
-            <Button Text="Sign out" Icon="logout" Type="submit" Variant="Variant.Outlined" ButtonStyle="ButtonStyle.Secondary" />
+            <Button Text="Sign out" Icon="logout" Type="submit" Variant="Variant.Outlined" Tone="ButtonTone.Secondary" />
         </form>
         : null;
 
@@ -431,21 +431,22 @@
                           Gap="LayoutGap.Medium"
                           AlignItems="AlignItems.End">
                         <FormField Text="Search addresses">
-                            <TextBox Value="@addressSearch"
+                            <TextInput Value="@addressSearch"
                                      ValueChanged="HandleAddressSearchChanged"
                                      Immediate="true"
                                      Placeholder="Address, balance, token..."
                                      aria-label="Search account addresses" />
                         </FormField>
                         <FormField Text="Rows per page">
-                            <DropDown TValue="string"
-                                      Data="@AddressPageSizeOptions"
-                                      TextProperty="@nameof(SelectOption.Text)"
-                                      ValueProperty="@nameof(SelectOption.Value)"
-                                      Value="@addressPageSize"
-                                      ValueChanged="HandleAddressPageSizeChanged"
-                                      Placeholder="Rows"
-                                      aria-label="Address rows per page" />
+                            <SelectInput TValue="string"
+                                         Value="@addressPageSize"
+                                         ValueChanged="HandleAddressPageSizeChanged"
+                                         aria-label="Address rows per page">
+                                <option value="" disabled>Rows</option>
+                                @foreach (var choice in AddressPageSizeOptions) {
+                                    <option value="@choice.Value">@choice.Text</option>
+                                }
+                            </SelectInput>
                         </FormField>
                         <div data-testid="node-address-page-summary">
                             <SummaryTile Label="Showing"
@@ -491,7 +492,7 @@
                                                     Icon="check_circle"
                                                     Size="ButtonSize.Small"
                                                     Variant="@(account.Address == snapshot.SelectedAddress ? Variant.Filled : Variant.Outlined)"
-                                                    ButtonStyle="@(account.Address == snapshot.SelectedAddress ? ButtonStyle.Info : ButtonStyle.Secondary)"
+                                                    Tone="@(account.Address == snapshot.SelectedAddress ? ButtonTone.Info : ButtonTone.Secondary)"
                                                     Click="@(() => SelectAddressAsync(account.Address))" />
                                         </div>
                                     </Template>
@@ -544,14 +545,15 @@
                 <Stack GapScale="LayoutGap.Small">
                     <FormField Text="Namespace"><InputText class="@FieldInputClass" @bind-Value="grantForm.TokenNamespace" /></FormField>
                     <FormField Text="Action">
-                        <DropDown TValue="string"
-                                  Data="@PermissionActionOptions"
-                                  TextProperty="@nameof(SelectOption.Text)"
-                                  ValueProperty="@nameof(SelectOption.Value)"
-                                  Value="@grantForm.Action"
-                                  ValueChanged="HandlePermissionActionChanged"
-                                  Placeholder="Select action"
-                                  aria-label="Permission token action" />
+                        <SelectInput TValue="string"
+                                     Value="@grantForm.Action"
+                                     ValueChanged="HandlePermissionActionChanged"
+                                     aria-label="Permission token action">
+                            <option value="" disabled>Select action</option>
+                            @foreach (var choice in PermissionActionOptions) {
+                                <option value="@choice.Value">@choice.Text</option>
+                            }
+                        </SelectInput>
                     </FormField>
                     <FormField Text="Amount"><InputText class="@FieldInputClass" @bind-Value="grantForm.Amount" /></FormField>
                     <FormField Text="Receiver"><InputText class="@FieldInputClass" @bind-Value="grantForm.Address" /></FormField>
@@ -646,8 +648,8 @@
             <HeaderActions><StatusBadge Text="C# actions" Tone="info" /></HeaderActions>
             <ChildContent>
                 <Cluster Gap="LayoutGap.Small">
-                    <Button Text="Run demo" Icon="play_arrow" ButtonStyle="ButtonStyle.Info" IsBusy="isBusy" Click="@RunDemoAsync" />
-                    <Button Text="Reset ledger" Icon="restart_alt" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Outlined" IsBusy="isBusy" Click="@ResetLedgerAsync" />
+                    <Button Text="Run demo" Icon="play_arrow" Tone="ButtonTone.Info" IsBusy="isBusy" Click="@RunDemoAsync" />
+                    <Button Text="Reset ledger" Icon="restart_alt" Tone="ButtonTone.Danger" Variant="Variant.Outlined" IsBusy="isBusy" Click="@ResetLedgerAsync" />
                 </Cluster>
             </ChildContent>
         </SectionCard>

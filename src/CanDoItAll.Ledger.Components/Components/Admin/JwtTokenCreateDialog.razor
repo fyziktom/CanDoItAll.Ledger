@@ -9,13 +9,19 @@
                 data-testid="cda-jwt-token-create-dialog">
     <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
         <FormField Text="Name">
-            <TextBox @bind-Value="name" />
+            <TextInput @bind-Value="name" />
         </FormField>
         <FormField Text="Scope">
-            <DropDown TItem="string" Value="@scope" ValueChanged="@((string value) => scope = value)" Items="Scopes" />
+            <SelectInput TValue="string"
+                         Value="@scope"
+                         ValueChanged="@((string value) => scope = value)">
+                @foreach (var choice in Scopes) {
+                    <option value="@choice">@choice</option>
+                }
+            </SelectInput>
         </FormField>
         <FormField Text="Expiration">
-            <TextBox @bind-Value="expiration" />
+            <TextInput @bind-Value="expiration" />
         </FormField>
     </Grid>
 </DialogScaffold>

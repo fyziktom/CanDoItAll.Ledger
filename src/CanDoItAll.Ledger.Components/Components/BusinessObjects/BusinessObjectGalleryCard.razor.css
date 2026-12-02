@@ -29,8 +29,8 @@
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    border-bottom: 1px solid var(--cad-color-border-soft);
-    background: var(--cad-color-surface-soft);
+    border-bottom: 1px solid var(--tone-border-soft);
+    background: var(--tone-surface-soft);
 }
 
 .cda-bo-gallery-preview__action {
@@ -59,7 +59,7 @@
     align-content: center;
     justify-items: center;
     gap: 0.5rem;
-    color: var(--cad-color-text-muted);
+    color: var(--tone-text-muted);
 }
 
 .cda-bo-gallery-fallback__icon {
@@ -67,9 +67,9 @@
     width: 4rem;
     height: 4rem;
     place-items: center;
-    border: 1px solid var(--cad-color-border-soft);
+    border: 1px solid var(--tone-border-soft);
     border-radius: 1rem;
-    background: var(--cad-color-surface);
+    background: var(--tone-surface);
     box-shadow: 0 0.5rem 1.25rem rgb(15 23 42 / 0.08);
 }
 
@@ -111,7 +111,7 @@
     width: 1.75rem;
     height: 1.75rem;
     place-items: center;
-    border: 1px solid var(--cad-color-border-soft);
+    border: 1px solid var(--tone-border-soft);
     border-radius: 999px;
 }
 
@@ -121,22 +121,22 @@
 
 .cda-bo-gallery-operation--create {
     color: #047857;
-    background: color-mix(in srgb, #10b981 14%, var(--cad-color-surface));
+    background: color-mix(in srgb, #10b981 14%, var(--tone-surface));
 }
 
 .cda-bo-gallery-operation--update {
     color: #0369a1;
-    background: color-mix(in srgb, #38bdf8 16%, var(--cad-color-surface));
+    background: color-mix(in srgb, #38bdf8 16%, var(--tone-surface));
 }
 
 .cda-bo-gallery-operation--transfer {
     color: #6d28d9;
-    background: color-mix(in srgb, #8b5cf6 14%, var(--cad-color-surface));
+    background: color-mix(in srgb, #8b5cf6 14%, var(--tone-surface));
 }
 
 .cda-bo-gallery-operation--close {
     color: #b45309;
-    background: color-mix(in srgb, #f59e0b 15%, var(--cad-color-surface));
+    background: color-mix(in srgb, #f59e0b 15%, var(--tone-surface));
 }
 
 .cda-bo-gallery-card ::deep .cda-bo-gallery-tags {
@@ -173,7 +173,7 @@
 .cda-bo-gallery-card ::deep .cda-bo-gallery-txid .cda-text-block--mono {
     min-width: 0;
     overflow: hidden;
-    color: var(--cad-color-text-muted);
+    color: var(--tone-text-muted);
     font-size: 0.625rem;
     line-height: 1rem;
     text-overflow: ellipsis;
@@ -181,7 +181,7 @@
 }
 
 .cda-bo-gallery-time {
-    color: var(--cad-color-text-muted);
+    color: var(--tone-text-muted);
     font-size: 0.625rem;
     line-height: 1rem;
     white-space: nowrap;

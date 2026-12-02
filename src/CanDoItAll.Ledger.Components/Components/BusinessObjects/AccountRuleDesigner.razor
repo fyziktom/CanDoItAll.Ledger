@@ -12,77 +12,81 @@
 
         <Grid ColumnsLg="3" Gap="LayoutGap.Medium">
             <FormField Text="Template">
-                <DropDown TValue="string"
-                          Data="TemplateOptions"
-                          TextProperty="Text"
-                          ValueProperty="Value"
-                          Value="@selectedTemplate"
-                          ValueChanged="@(value => SetTemplate(value))"
-                          aria-label="Rule template" />
+                <SelectInput TValue="string"
+                             Value="@selectedTemplate"
+                             ValueChanged="@(value => SetTemplate(value))"
+                             aria-label="Rule template">
+                    @foreach (var choice in TemplateOptions) {
+                        <option value="@choice.Value">@choice.Text</option>
+                    }
+                </SelectInput>
             </FormField>
             <FormField Text="Rule id">
-                <TextBox Value="@ruleId" ValueChanged="@(value => ruleId = value ?? string.Empty)" Immediate="true" Placeholder="cashpool-sweep" aria-label="Rule id" />
+                <TextInput Value="@ruleId" ValueChanged="@(value => ruleId = value ?? string.Empty)" Immediate="true" Placeholder="cashpool-sweep" aria-label="Rule id" />
             </FormField>
             <FormField Text="Namespace">
-                <TextBox Value="@ruleNamespace" ValueChanged="@(value => SetNamespace(value))" Immediate="true" Placeholder="rules.company" aria-label="Rule namespace" />
+                <TextInput Value="@ruleNamespace" ValueChanged="@(value => SetNamespace(value))" Immediate="true" Placeholder="rules.company" aria-label="Rule namespace" />
             </FormField>
             <FormField Text="Permission source">
-                <DropDown TValue="string"
-                          Data="PermissionOptions"
-                          TextProperty="Text"
-                          ValueProperty="Value"
-                          Value="@selectedPermissionKey"
-                          ValueChanged="@(value => selectedPermissionKey = value)"
-                          Placeholder="Auto select"
-                          aria-label="Rule permission source" />
+                <SelectInput TValue="string"
+                             Value="@selectedPermissionKey"
+                             ValueChanged="@(value => selectedPermissionKey = value)"
+                             aria-label="Rule permission source">
+                    <option value="" disabled>Auto select</option>
+                    @foreach (var choice in PermissionOptions) {
+                        <option value="@choice.Value">@choice.Text</option>
+                    }
+                </SelectInput>
             </FormField>
             <FormField Text="Trigger">
-                <DropDown TValue="string"
-                          Data="TriggerOptions"
-                          TextProperty="Text"
-                          ValueProperty="Value"
-                          Value="@selectedTriggerKind"
-                          ValueChanged="@(value => selectedTriggerKind = value ?? nameof(AccountRuleTriggerKind.BusinessObject))"
-                          aria-label="Rule trigger kind" />
+                <SelectInput TValue="string"
+                             Value="@selectedTriggerKind"
+                             ValueChanged="@(value => selectedTriggerKind = value ?? nameof(AccountRuleTriggerKind.BusinessObject))"
+                             aria-label="Rule trigger kind">
+                    @foreach (var choice in TriggerOptions) {
+                        <option value="@choice.Value">@choice.Text</option>
+                    }
+                </SelectInput>
             </FormField>
             <FormField Text="Trigger object type">
-                <TextBox Value="@triggerObjectType" ValueChanged="@(value => triggerObjectType = value ?? string.Empty)" Immediate="true" Placeholder="purchase-request" aria-label="Trigger object type" />
+                <TextInput Value="@triggerObjectType" ValueChanged="@(value => triggerObjectType = value ?? string.Empty)" Immediate="true" Placeholder="purchase-request" aria-label="Trigger object type" />
             </FormField>
             <FormField Text="Action">
-                <DropDown TValue="string"
-                          Data="ActionOptions"
-                          TextProperty="Text"
-                          ValueProperty="Value"
-                          Value="@selectedActionKind"
-                          ValueChanged="@(value => selectedActionKind = value ?? nameof(AccountRuleActionKind.Payment))"
-                          aria-label="Rule action kind" />
+                <SelectInput TValue="string"
+                             Value="@selectedActionKind"
+                             ValueChanged="@(value => selectedActionKind = value ?? nameof(AccountRuleActionKind.Payment))"
+                             aria-label="Rule action kind">
+                    @foreach (var choice in ActionOptions) {
+                        <option value="@choice.Value">@choice.Text</option>
+                    }
+                </SelectInput>
             </FormField>
             <FormField Text="Receiver address">
-                <TextBox Value="@receiverAddress" ValueChanged="@(value => receiverAddress = value ?? string.Empty)" Immediate="true" Placeholder="cdia..." aria-label="Rule receiver address" />
+                <TextInput Value="@receiverAddress" ValueChanged="@(value => receiverAddress = value ?? string.Empty)" Immediate="true" Placeholder="cdia..." aria-label="Rule receiver address" />
             </FormField>
             <FormField Text="Amount expression">
-                <TextBox Value="@amountExpression" ValueChanged="@(value => amountExpression = value ?? string.Empty)" Immediate="true" Placeholder="account_main - limit" aria-label="Rule amount expression" />
+                <TextInput Value="@amountExpression" ValueChanged="@(value => amountExpression = value ?? string.Empty)" Immediate="true" Placeholder="account_main - limit" aria-label="Rule amount expression" />
             </FormField>
             <FormField Text="Token id">
-                <TextBox Value="@tokenId" ValueChanged="@(value => tokenId = value ?? string.Empty)" Immediate="true" Placeholder="USD-CREDIT" aria-label="Rule token id" />
+                <TextInput Value="@tokenId" ValueChanged="@(value => tokenId = value ?? string.Empty)" Immediate="true" Placeholder="USD-CREDIT" aria-label="Rule token id" />
             </FormField>
             <FormField Text="Processed property">
-                <TextBox Value="@processedProperty" ValueChanged="@(value => processedProperty = value ?? string.Empty)" Immediate="true" Placeholder="processed" aria-label="Rule processed property" />
+                <TextInput Value="@processedProperty" ValueChanged="@(value => processedProperty = value ?? string.Empty)" Immediate="true" Placeholder="processed" aria-label="Rule processed property" />
             </FormField>
             <FormField Text="Max actions">
-                <TextBox Value="@maxActionsText" ValueChanged="@(value => maxActionsText = value ?? string.Empty)" Immediate="true" Placeholder="5" aria-label="Rule max actions" />
+                <TextInput Value="@maxActionsText" ValueChanged="@(value => maxActionsText = value ?? string.Empty)" Immediate="true" Placeholder="5" aria-label="Rule max actions" />
             </FormField>
         </Grid>
 
         <Grid ColumnsLg="3" Gap="LayoutGap.Medium">
             <FormField Text="Variables">
-                <TextArea Value="@variablesText" ValueChanged="@(value => variablesText = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Rule variables" />
+                <TextAreaInput Value="@variablesText" ValueChanged="@(value => variablesText = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Rule variables" />
             </FormField>
             <FormField Text="Conditions">
-                <TextArea Value="@conditionsText" ValueChanged="@(value => conditionsText = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Rule conditions" />
+                <TextAreaInput Value="@conditionsText" ValueChanged="@(value => conditionsText = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Rule conditions" />
             </FormField>
             <FormField Text="Action state JSON">
-                <TextArea Value="@stateJson" ValueChanged="@(value => stateJson = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Rule action state JSON" />
+                <TextAreaInput Value="@stateJson" ValueChanged="@(value => stateJson = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Rule action state JSON" />
             </FormField>
         </Grid>
 
@@ -111,7 +115,7 @@
             <Button Text="Reset Template"
                     Icon="restart_alt"
                     Variant="Variant.Outlined"
-                    ButtonStyle="ButtonStyle.Secondary"
+                    Tone="ButtonTone.Secondary"
                     Click="@(() => ApplyTemplate(selectedTemplate))" />
         </Cluster>
 </Stack>

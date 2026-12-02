@@ -3,7 +3,7 @@
 <Stack GapScale="LayoutGap.Small" AlignItems="AlignItems.Stretch" Class="w-full" data-testid="bo-selection-step">
     <Grid ColumnsLg="3" Gap="LayoutGap.Small" AlignItems="AlignItems.End">
         <FormField Text="Search">
-            <TextBox Value="@filter"
+            <TextInput Value="@filter"
                      ValueChanged="@(EventCallback.Factory.Create<string?>(this, value => filter = value ?? string.Empty))"
                      Immediate="true"
                      Placeholder="Name, outpoint, tag, type or state"
@@ -12,14 +12,15 @@
         </FormField>
 
         <FormField Text="Object type">
-            <DropDown TValue="string"
-                      Data="TypeOptions"
-                      TextProperty="Text"
-                      ValueProperty="Value"
-                      Value="@selectedType"
-                      ValueChanged="@(value => selectedType = value ?? AllFilter)"
-                      aria-label="Filter business object type"
-                      data-testid="bo-selection-type" />
+            <SelectInput TValue="string"
+                         Value="@selectedType"
+                         ValueChanged="@(value => selectedType = value ?? AllFilter)"
+                         aria-label="Filter business object type"
+                         data-testid="bo-selection-type">
+                @foreach (var choice in TypeOptions) {
+                    <option value="@choice.Value">@choice.Text</option>
+                }
+            </SelectInput>
         </FormField>
 
         <CompactStatStrip Class="self-end justify-end">
@@ -33,7 +34,7 @@
         <Cluster Gap="LayoutGap.Tiny" role="group" aria-label="Filter by tag">
             <Button Text="All tags"
                     Size="ButtonSize.Small"
-                    ButtonStyle="ButtonStyle.Secondary"
+                    Tone="ButtonTone.Secondary"
                     Variant="@(string.IsNullOrWhiteSpace(selectedTag) ? Variant.Filled : Variant.Outlined)"
                     Click="@(() => selectedTag = string.Empty)"
                     aria-pressed="@(string.IsNullOrWhiteSpace(selectedTag) ? "true" : "false")"
@@ -42,7 +43,7 @@
             {
                 <Button Text="@($"#{tag}")"
                         Size="ButtonSize.Small"
-                        ButtonStyle="ButtonStyle.Secondary"
+                        Tone="ButtonTone.Secondary"
                         Variant="@(selectedTag.Equals(tag, StringComparison.OrdinalIgnoreCase) ? Variant.Filled : Variant.Outlined)"
                         Click="@(() => selectedTag = tag)"
                         aria-pressed="@(selectedTag.Equals(tag, StringComparison.OrdinalIgnoreCase) ? "true" : "false")"

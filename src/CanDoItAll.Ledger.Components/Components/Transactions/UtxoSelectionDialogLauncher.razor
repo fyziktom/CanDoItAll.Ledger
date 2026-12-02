@@ -10,7 +10,7 @@
         </Stack>
         <Button Text="@(SelectedOutPoints.Count == 0 ? "Select UTXOs" : "Change selection")"
                 Icon="checklist"
-                ButtonStyle="ButtonStyle.Secondary"
+                Tone="ButtonTone.Secondary"
                 Variant="Variant.Outlined"
                 Click="OpenPickerAsync"
                 data-testid="@($"{TestId}-open")" />

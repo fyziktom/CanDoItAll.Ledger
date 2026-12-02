@@ -18,7 +18,7 @@
     white-space: normal;
 }
 
-.available-token-selector__cards ::deep .cad-card-button > .rz-button-text {
+.available-token-selector__cards ::deep .cad-card-button > .ui-button__label {
     width: 100%;
     min-width: 0;
 }

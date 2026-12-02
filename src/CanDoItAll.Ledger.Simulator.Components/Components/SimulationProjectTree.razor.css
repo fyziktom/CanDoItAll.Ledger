@@ -14,7 +14,7 @@
 }
 
 .cda-sim-project-tree:focus-visible {
-    box-shadow: 0 0 0 2px var(--cad-tone-info-soft-border);
+    box-shadow: 0 0 0 2px var(--tone-info-soft-border);
 }
 
 .cda-sim-project-tree__group-row,
@@ -25,7 +25,7 @@
     min-width: 0;
     align-items: center;
     border: 0;
-    color: var(--cad-color-text-strong);
+    color: var(--tone-text-strong);
     text-align: left;
     cursor: pointer;
 }
@@ -44,7 +44,7 @@
 
 .cda-sim-project-tree__group-row:hover,
 .cda-sim-project-tree__group-row:focus-visible {
-    background: color-mix(in srgb, var(--cad-color-surface-soft) 78%, transparent);
+    background: color-mix(in srgb, var(--tone-surface-soft) 78%, transparent);
     outline: none;
 }
 
@@ -65,8 +65,8 @@
     justify-content: center;
     padding: 0.1rem 0.4rem;
     border-radius: 999px;
-    background: var(--cad-color-surface-soft);
-    color: var(--cad-color-text-muted);
+    background: var(--tone-surface-soft);
+    color: var(--tone-text-muted);
     font-size: 0.68rem;
     font-weight: 700;
     line-height: 1;
@@ -78,7 +78,7 @@
     gap: 0.15rem;
     margin: 0.1rem 0 0.3rem 1rem;
     padding-left: 0.65rem;
-    border-left: 1px solid var(--cad-color-border-soft);
+    border-left: 1px solid var(--tone-border-soft);
 }
 
 .cda-sim-project-tree__project-shell {
@@ -98,12 +98,12 @@
     border: 0;
     border-radius: 0.35rem;
     background: transparent;
-    color: var(--cad-color-text-muted);
+    color: var(--tone-text-muted);
     cursor: pointer;
 }
 
 .cda-sim-project-tree__branch-toggle:hover {
-    background: var(--cad-color-surface-soft);
+    background: var(--tone-surface-soft);
 }
 
 .cda-sim-project-tree__branch-toggle--placeholder {
@@ -130,22 +130,22 @@
 .cda-sim-project-tree__project-row:focus-visible,
 .cda-sim-project-tree__setup-row:hover,
 .cda-sim-project-tree__setup-row:focus-visible {
-    background: var(--cad-color-surface-soft);
+    background: var(--tone-surface-soft);
     outline: none;
 }
 
 .cda-sim-project-tree__group-row.is-active,
 .cda-sim-project-tree__project-row.is-active,
 .cda-sim-project-tree__setup-row.is-active {
-    outline: 1px solid var(--cad-tone-info-soft-border);
+    outline: 1px solid var(--tone-info-soft-border);
     outline-offset: -1px;
 }
 
 .cda-sim-project-tree__project-row.is-selected,
 .cda-sim-project-tree__setup-row.is-selected {
-    background: var(--cad-tone-info-soft-bg);
-    color: var(--cad-tone-info-soft-fg);
-    box-shadow: inset 2px 0 0 var(--cad-tone-info-soft-border);
+    background: var(--tone-info-soft-bg);
+    color: var(--tone-info-soft-fg);
+    box-shadow: inset 2px 0 0 var(--tone-info-soft-border);
 }
 
 .cda-sim-project-tree__scenario-children {
@@ -167,24 +167,24 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;
-    background: var(--cad-color-text-muted);
+    background: var(--tone-text-muted);
 }
 
 .cda-sim-project-tree__status-dot[data-status="active"] {
-    background: var(--cad-tone-success-soft-border);
+    background: var(--tone-success-soft-border);
 }
 
 .cda-sim-project-tree__status-dot[data-status="running"] {
-    background: var(--cad-tone-info-soft-border);
+    background: var(--tone-info-soft-border);
 }
 
 .cda-sim-project-tree__status-dot[data-status="needsattention"] {
-    background: var(--cad-tone-warning-soft-border);
+    background: var(--tone-warning-soft-border);
 }
 
 .cda-sim-project-tree__empty {
     padding: 1rem 0.5rem;
-    color: var(--cad-color-text-muted);
+    color: var(--tone-text-muted);
     font-size: 0.82rem;
     text-align: center;
 }

@@ -14,7 +14,7 @@
       Gap="LayoutGap.Medium"
       AlignItems="AlignItems.End">
 <FormField Text="Equal output count">
-    <TextBox Value="@equalCountText"
+    <TextInput Value="@equalCountText"
              ValueChanged="@(EventCallback.Factory.Create<string?>(this, value => equalCountText = value ?? string.Empty))"
              Immediate="true"
              Placeholder="100"
@@ -23,7 +23,7 @@
 </FormField>
 
 <FormField Text="Equal amount">
-    <TextBox Value="@equalAmountText"
+    <TextInput Value="@equalAmountText"
              ValueChanged="@(EventCallback.Factory.Create<string?>(this, value => equalAmountText = value ?? string.Empty))"
              Immediate="true"
              Placeholder="0.5"
@@ -43,7 +43,7 @@
 <Stack JustifyContent="JustifyContent.End">
     <Button Text="Apply equal outputs"
             Icon="call_split"
-            ButtonStyle="ButtonStyle.Secondary"
+            Tone="ButtonTone.Secondary"
             Variant="Variant.Outlined"
             Click="ApplyEqualOutputsAsync"
             data-testid="cda-split-apply-equal" />
@@ -57,7 +57,7 @@
     <HeaderActions>
         <Button Text="Add output"
                 Icon="add"
-                ButtonStyle="ButtonStyle.Secondary"
+                Tone="ButtonTone.Secondary"
                 Variant="Variant.Outlined"
                 Click="AddOutputAsync"
                 data-testid="cda-split-add-output" />
@@ -98,7 +98,7 @@
                                              DialogSubtitle="Split output"
                                              TestId="@($"cda-split-output-address-{rowIndex}")" />
                     <FormField Text="@($"Output {rowIndex + 1} amount")">
-                        <TextBox Value="@output.Amount.ToString()"
+                        <TextInput Value="@output.Amount.ToString()"
                                  ValueChanged="@(EventCallback.Factory.Create<string?>(this, value => SetOutputAmountAsync(rowIndex, value)))"
                                  Immediate="true"
                                  Placeholder="0.5"
@@ -108,7 +108,7 @@
                     <Stack JustifyContent="JustifyContent.End">
                         <Button Text="Remove"
                                 Icon="delete"
-                                ButtonStyle="ButtonStyle.Secondary"
+                                Tone="ButtonTone.Secondary"
                                 Variant="Variant.Text"
                                 Click="@(() => RemoveOutputAsync(rowIndex))"
                                 data-testid="@($"cda-split-output-remove-{rowIndex}")" />

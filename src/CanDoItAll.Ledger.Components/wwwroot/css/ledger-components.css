@@ -10,7 +10,7 @@
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: var(--cad-color-text-strong, #17211c);
+  color: var(--tone-text-strong);
   text-overflow: ellipsis;
   text-transform: none;
 }

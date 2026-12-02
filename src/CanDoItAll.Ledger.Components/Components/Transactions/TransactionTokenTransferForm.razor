@@ -41,7 +41,7 @@
                                     AllowEmpty="true"
                                     TestId="composer-token-main-amount" />
                 <FormField Text="Memo">
-                    <TextBox Value="@Draft.ExternalRef"
+                    <TextInput Value="@Draft.ExternalRef"
                              ValueChanged="@(EventCallback.Factory.Create<string?>(this, SetMemoAsync))"
                              Immediate="true"
                              Placeholder="Token transfer purpose"

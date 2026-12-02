@@ -16,7 +16,7 @@
             {
                 <Button Text="@option.Label"
                         Icon="@option.Icon"
-                        ButtonStyle="@ResolveMetricButtonStyle(option.Metric)"
+                        Tone="@ResolveMetricButtonStyle(option.Metric)"
                         Variant="@ResolveMetricVariant(option.Metric)"
                         Size="ButtonSize.Small"
                         Click="@(() => SelectMetric(option.Metric))" />
@@ -26,24 +26,24 @@
 
     <Grid ColumnsLg="3" Gap="LayoutGap.Small">
         <FormField Text="Business unit">
-            <DropDown TValue="string"
-                      Data="BusinessUnitOptions"
-                      TextProperty="@nameof(GraphFilterOption.Label)"
-                      ValueProperty="@nameof(GraphFilterOption.Value)"
-                      Placeholder="All business units"
-                      AllowClear="true"
-                      Value="selectedBusinessUnit"
-                      ValueChanged="OnBusinessUnitChanged" />
+            <SelectInput TValue="string"
+                         Value="@selectedBusinessUnit"
+                         ValueChanged="OnBusinessUnitChanged">
+                <option value="">All business units</option>
+                @foreach (var choice in BusinessUnitOptions) {
+                    <option value="@choice.Value">@choice.Label</option>
+                }
+            </SelectInput>
         </FormField>
         <FormField Text="Account">
-            <DropDown TValue="string"
-                      Data="AccountOptions"
-                      TextProperty="@nameof(GraphFilterOption.Label)"
-                      ValueProperty="@nameof(GraphFilterOption.Value)"
-                      Placeholder="All accounts"
-                      AllowClear="true"
-                      Value="selectedAccountAddress"
-                      ValueChanged="OnAccountChanged" />
+            <SelectInput TValue="string"
+                         Value="@selectedAccountAddress"
+                         ValueChanged="OnAccountChanged">
+                <option value="">All accounts</option>
+                @foreach (var choice in AccountOptions) {
+                    <option value="@choice.Value">@choice.Label</option>
+                }
+            </SelectInput>
         </FormField>
         <div class="flex min-h-9 items-end pb-0.5">
             <CompactStat Label="Evidence rows" Value="@FilteredDrilldownRows.Count.ToString(CultureInfo.InvariantCulture)" HelperText="Limited to the first 250 matching source rows" Position="TooltipPosition.Right" />
@@ -227,8 +227,8 @@
             _ => point.PlannedInflow + point.CommittedInflow + point.ActualInflow + point.SimulatedInflow - point.PlannedOutflow - point.CommittedOutflow - point.ActualOutflow - point.SimulatedOutflow
         };
 
-    private ButtonStyle ResolveMetricButtonStyle(ScenarioGraphMetric metric)
-        => selectedMetric == metric ? ButtonStyle.Info : ButtonStyle.Secondary;
+    private ButtonTone ResolveMetricButtonStyle(ScenarioGraphMetric metric)
+        => selectedMetric == metric ? ButtonTone.Info : ButtonTone.Secondary;
 
     private Variant ResolveMetricVariant(ScenarioGraphMetric metric)
         => selectedMetric == metric ? Variant.Filled : Variant.Outlined;

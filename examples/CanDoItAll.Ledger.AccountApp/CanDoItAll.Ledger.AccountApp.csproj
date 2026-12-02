@@ -17,7 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\CanDoItAll.Ledger.Components\CanDoItAll.Ledger.Components.csproj" />
     <ProjectReference Include="..\..\src\CanDoItAll.Ledger.Cryptography.Browser\CanDoItAll.Ledger.Cryptography.Browser.csproj" />
-    <PackageReference Include="CanDoItAll.Components.BaseLib" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.BaseLib/CanDoItAll.Components.BaseLib.csproj" />
   </ItemGroup>
 
   <ItemGroup>

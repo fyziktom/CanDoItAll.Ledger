@@ -4,8 +4,8 @@
     min-width: 0;
     overflow: hidden;
     place-items: center;
-    background: var(--cad-color-surface-soft);
-    border: 1px solid var(--cad-color-border-soft);
+    background: var(--tone-surface-soft);
+    border: 1px solid var(--tone-border-soft);
     border-radius: var(--cad-radius-control);
 }
 
@@ -62,7 +62,7 @@
     width: 100%;
     gap: var(--cad-space-2, 0.5rem);
     place-items: center;
-    color: var(--cad-color-text-muted);
+    color: var(--tone-text-muted);
     padding: var(--cad-space-3, 0.75rem);
     text-align: center;
 }

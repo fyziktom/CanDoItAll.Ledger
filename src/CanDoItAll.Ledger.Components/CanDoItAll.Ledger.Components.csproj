@@ -18,9 +18,9 @@
     <ProjectReference Include="..\CanDoItAll.Ledger.Engine\CanDoItAll.Ledger.Engine.csproj" />
     <ProjectReference Include="..\CanDoItAll.Ledger.Sdk\CanDoItAll.Ledger.Sdk.csproj" />
     <ProjectReference Include="..\CanDoItAll.Ledger.Storage.InMemory\CanDoItAll.Ledger.Storage.InMemory.csproj" />
-    <PackageReference Include="CanDoItAll.Components.BaseLib" />
-    <PackageReference Include="CanDoItAll.Components.Charts" />
-    <PackageReference Include="CanDoItAll.Components.Mermaid" />
-    <PackageReference Include="CanDoItAll.Components.QRCode" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.BaseLib/CanDoItAll.Components.BaseLib.csproj" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.Charts/CanDoItAll.Components.Charts.csproj" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.Mermaid/CanDoItAll.Components.Mermaid.csproj" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.QRCode/CanDoItAll.Components.QRCode.csproj" />
   </ItemGroup>
 </Project>

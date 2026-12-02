@@ -130,6 +130,12 @@ To import Alice:
 The Seeder output contains development private-key material. Never commit,
 share, publish, or reuse `docker/demo-keys`.
 
+### Test transaction attachments with IPFS
+
+Start a development IPFS node reachable at `host.docker.internal:5001` from the AccountApp container. Set `ACCOUNT_APP_ENABLE_IPFS_UPLOADS=true` and recreate each WASM client. The browser posts multipart files to its same-origin `/ipfs-api/add` endpoint. Use a browser-reachable read-only gateway for `ACCOUNT_APP_IPFS_GATEWAY_BASE_URI`. A configured NodeControl content endpoint can serve the original filename and MIME type. Set `ACCOUNT_APP_IPFS_CONTENT_ENDPOINT_URI=` to select the immutable gateway instead. Use a separate content origin for attachments.
+
+Import Alice and Bob on separate origins. Attach a PNG and a PDF to a message, confirm it, then reload Bob's account and open the transaction. Verify the filenames and retrieved contents on the receiving account.
+
 ## 6. Run Additional AccountApp Origins
 
 Each origin owns separate IndexedDB storage. Start the optional Bob and Lab

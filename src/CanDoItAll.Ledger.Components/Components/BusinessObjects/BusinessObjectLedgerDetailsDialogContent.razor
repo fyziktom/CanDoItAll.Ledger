@@ -244,33 +244,33 @@ else
                                                   TestId="cda-bo-ownership-qr-button" />
                                     <Button Text="Edit"
                                             Icon="edit"
-                                            ButtonStyle="ButtonStyle.Secondary"
+                                            Tone="ButtonTone.Secondary"
                                             Disabled="@(!CanEdit)"
                                             Click="OpenEditDialogAsync"
                                             data-testid="cda-bo-edit-button" />
                                     <Button Text="Upload DataItem"
                                             Icon="upload_file"
                                             Variant="Variant.Outlined"
-                                            ButtonStyle="ButtonStyle.Secondary"
+                                            Tone="ButtonTone.Secondary"
                                             Disabled="true"
                                             TooltipText="Data item upload is not available from this dialog yet."
                                             data-testid="cda-bo-upload-data-item-button" />
                                     <Button Text="Send"
                                             Icon="send"
-                                            ButtonStyle="ButtonStyle.Secondary"
+                                            Tone="ButtonTone.Secondary"
                                             Disabled="@(!CanSend)"
                                             Click="SendAsync"
                                             data-testid="cda-bo-send-button" />
                                     <Button Text="Set Sale"
                                             Icon="sell"
-                                            ButtonStyle="ButtonStyle.Secondary"
+                                            Tone="ButtonTone.Secondary"
                                             Disabled="@(!CanSetPrice)"
                                             Click="SetPriceAsync"
                                             data-testid="cda-bo-set-sale-button" />
                                     <Button Text="Recycle"
                                             Icon="delete"
                                             Variant="Variant.Outlined"
-                                            ButtonStyle="ButtonStyle.Warning"
+                                            Tone="ButtonTone.Warning"
                                             IsBusy="@recycleBusy"
                                             Disabled="@(!CanRecycle)"
                                             Click="RecycleAsync"
@@ -317,7 +317,7 @@ else
                             <Cluster Gap="LayoutGap.Small" JustifyContent="JustifyContent.End">
                                 <Button Text="Sign Ownership"
                                         Icon="verified"
-                                        ButtonStyle="ButtonStyle.Secondary"
+                                        Tone="ButtonTone.Secondary"
                                         IsBusy="@ticketVerificationBusy"
                                         Disabled="@(TicketVerificationRequested is null || ticketVerificationBusy)"
                                         Click="CreateTicketVerificationAsync"
@@ -325,7 +325,7 @@ else
                                 <Button Text="Use Ticket"
                                         Icon="task_alt"
                                         Variant="Variant.Outlined"
-                                        ButtonStyle="ButtonStyle.Warning"
+                                        Tone="ButtonTone.Warning"
                                         IsBusy="@ticketUseBusy"
                                         Disabled="@(TicketUseRequested is null || TicketUsed || ticketUseBusy)"
                                         Click="UseTicketAsync"
@@ -414,7 +414,7 @@ else
                         <Cluster JustifyContent="JustifyContent.End">
                             <Button Text="Open transaction"
                                     Icon="receipt_long"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Disabled="@(!TransactionDetailsRequested.HasDelegate)"
                                     Click="OpenTransactionAsync" />
                         </Cluster>

@@ -3,7 +3,7 @@
 
 <Stack GapScale="LayoutGap.Medium">
     <FormField Text="SubAccount name">
-        <TextBox Value="@subAccountName"
+        <TextInput Value="@subAccountName"
                  ValueChanged="@(EventCallback.Factory.Create<string?>(this, value => subAccountName = value ?? string.Empty))"
                  Immediate="true"
                  Placeholder="Field office"
@@ -28,7 +28,7 @@
         <Button Text="Cancel" Icon="close" Variant="Variant.Text" Click="CancelAsync" />
         <Button Text="Create SubAccount"
                 Icon="account_tree"
-                ButtonStyle="ButtonStyle.Secondary"
+                Tone="ButtonTone.Secondary"
                 Disabled="@string.IsNullOrWhiteSpace(subAccountName)"
                 Click="CreateAsync" />
     </Cluster>

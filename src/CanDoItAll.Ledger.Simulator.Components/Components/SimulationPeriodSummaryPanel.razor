@@ -14,13 +14,13 @@
         <Cluster Gap="LayoutGap.Small">
             <Button Text="Quarter"
                     Icon="calendar_view_month"
-                    ButtonStyle="@GranularityButtonStyle(SimulationPeriodSummaryGranularity.Quarter)"
+                    Tone="@GranularityButtonStyle(SimulationPeriodSummaryGranularity.Quarter)"
                     Variant="@GranularityVariant(SimulationPeriodSummaryGranularity.Quarter)"
                     Size="ButtonSize.Small"
                     Click="@(() => SelectGranularity(SimulationPeriodSummaryGranularity.Quarter))" />
             <Button Text="Year"
                     Icon="calendar_today"
-                    ButtonStyle="@GranularityButtonStyle(SimulationPeriodSummaryGranularity.Year)"
+                    Tone="@GranularityButtonStyle(SimulationPeriodSummaryGranularity.Year)"
                     Variant="@GranularityVariant(SimulationPeriodSummaryGranularity.Year)"
                     Size="ButtonSize.Small"
                     Click="@(() => SelectGranularity(SimulationPeriodSummaryGranularity.Year))" />
@@ -172,8 +172,8 @@
         selectedGranularity = granularity;
     }
 
-    private ButtonStyle GranularityButtonStyle(SimulationPeriodSummaryGranularity granularity)
-        => selectedGranularity == granularity ? ButtonStyle.Info : ButtonStyle.Secondary;
+    private ButtonTone GranularityButtonStyle(SimulationPeriodSummaryGranularity granularity)
+        => selectedGranularity == granularity ? ButtonTone.Info : ButtonTone.Secondary;
 
     private Variant GranularityVariant(SimulationPeriodSummaryGranularity granularity)
         => selectedGranularity == granularity ? Variant.Filled : Variant.Outlined;

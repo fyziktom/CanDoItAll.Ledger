@@ -36,7 +36,7 @@
         <SectionCard Title="Template browser" Description="Tree and tag filters for BO, rule, schedule, and model templates.">
             <Stack GapScale="LayoutGap.Medium">
             <FormField Text="Search tags, rules, BOs">
-                <TextBox Value="@templateSearch"
+                <TextInput Value="@templateSearch"
                          ValueChanged="@(value => templateSearch = value ?? string.Empty)"
                          Immediate="true"
                          Placeholder="Search tags, rules, BOs..." />
@@ -46,7 +46,7 @@
                 @foreach (string tag in AllTags.Take(12))
                 {
                     <Button Text="@tag"
-                            ButtonStyle="@(selectedTags.Contains(tag) ? ButtonStyle.Info : ButtonStyle.Secondary)"
+                            Tone="@(selectedTags.Contains(tag) ? ButtonTone.Info : ButtonTone.Secondary)"
                             Variant="@(selectedTags.Contains(tag) ? Variant.Filled : Variant.Outlined)"
                             Size="ButtonSize.Small"
                             Click="@(() => ToggleTag(tag))" />

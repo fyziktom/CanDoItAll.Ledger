@@ -2,8 +2,15 @@
 
 <Toolbar data-testid="cda-chart-filter-toolbar">
     <ToolbarFields>
-        <TextBox @bind-Value="scope" Placeholder="Account, ledger, or scenario" aria-label="Chart scope" />
-        <DropDown TItem="string" Value="@range" ValueChanged="@((string value) => range = value)" Items="Ranges" aria-label="Chart range" />
+        <TextInput @bind-Value="scope" Placeholder="Account, ledger, or scenario" aria-label="Chart scope" />
+        <SelectInput TValue="string"
+                     Value="@range"
+                     ValueChanged="@((string value) => range = value)"
+                     aria-label="Chart range">
+            @foreach (var choice in Ranges) {
+                <option value="@choice">@choice</option>
+            }
+        </SelectInput>
     </ToolbarFields>
     <ToolbarActions>
         <Button Text="Refresh" Icon="refresh" Variant="Variant.Outlined" />

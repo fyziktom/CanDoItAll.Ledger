@@ -21,29 +21,31 @@
 
     <Grid ColumnsLg="3" Gap="LayoutGap.Medium" AlignItems="AlignItems.End">
         <FormField Text="Search">
-            <TextBox @bind-Value="search" Immediate="true" Placeholder="Search BOs..." aria-label="Search gallery" />
+            <TextInput @bind-Value="search" Immediate="true" Placeholder="Search BOs..." aria-label="Search gallery" />
         </FormField>
 
         <FormField Text="Type">
-            <DropDown TValue="string"
-                      Data="TypeOptions"
-                      TextProperty="Text"
-                      ValueProperty="Value"
-                      Value="@selectedType"
-                      ValueChanged="@(value => selectedType = value ?? AllFilter)"
-                      Placeholder="All types"
-                      aria-label="Filter BO type" />
+            <SelectInput TValue="string"
+                         Value="@selectedType"
+                         ValueChanged="@(value => selectedType = value ?? AllFilter)"
+                         aria-label="Filter BO type">
+                <option value="" disabled>All types</option>
+                @foreach (var choice in TypeOptions) {
+                    <option value="@choice.Value">@choice.Text</option>
+                }
+            </SelectInput>
         </FormField>
 
         <FormField Text="Operation">
-            <DropDown TValue="string"
-                      Data="OperationOptions"
-                      TextProperty="Text"
-                      ValueProperty="Value"
-                      Value="@selectedOperation"
-                      ValueChanged="@(value => selectedOperation = value ?? AllFilter)"
-                      Placeholder="All operations"
-                      aria-label="Filter BO operation" />
+            <SelectInput TValue="string"
+                         Value="@selectedOperation"
+                         ValueChanged="@(value => selectedOperation = value ?? AllFilter)"
+                         aria-label="Filter BO operation">
+                <option value="" disabled>All operations</option>
+                @foreach (var choice in OperationOptions) {
+                    <option value="@choice.Value">@choice.Text</option>
+                }
+            </SelectInput>
         </FormField>
     </Grid>
 

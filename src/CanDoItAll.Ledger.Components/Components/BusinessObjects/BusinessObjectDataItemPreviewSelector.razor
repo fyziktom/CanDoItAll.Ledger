@@ -20,7 +20,7 @@
                 {
                     bool selected = IsSelected(item);
                     <Button @key="item"
-                            Look="ButtonLook.SheetCardGhost"
+                            Variant="Variant.Text"
                             Size="ButtonSize.Small"
                             Class="@OptionClass(selected)"
                             Click="@(() => SelectAsync(item))"

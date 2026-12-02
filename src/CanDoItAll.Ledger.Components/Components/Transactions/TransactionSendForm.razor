@@ -20,7 +20,7 @@
                                     TestId="cda-send-payment-amount" />
 
             <FormField Text="Memo">
-                <TextBox Value="@Draft.ExternalRef"
+                <TextInput Value="@Draft.ExternalRef"
                          ValueChanged="@(EventCallback.Factory.Create<string?>(this, SetExternalRefAsync))"
                          Immediate="true"
                          Placeholder="What is this payment for?"

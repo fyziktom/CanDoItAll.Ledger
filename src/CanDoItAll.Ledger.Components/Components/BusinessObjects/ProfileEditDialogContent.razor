@@ -21,61 +21,61 @@
         </Toolbar>
 
         <FormField Text="Display name">
-            <TextBox Value="@displayName" ValueChanged="@(value => displayName = value ?? string.Empty)" Immediate="true" aria-label="Profile display name" />
+            <TextInput Value="@displayName" ValueChanged="@(value => displayName = value ?? string.Empty)" Immediate="true" aria-label="Profile display name" />
         </FormField>
         <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
             <FormField Text="First name">
-                <TextBox Value="@firstName" ValueChanged="@(value => firstName = value ?? string.Empty)" Immediate="true" aria-label="Profile first name" />
+                <TextInput Value="@firstName" ValueChanged="@(value => firstName = value ?? string.Empty)" Immediate="true" aria-label="Profile first name" />
             </FormField>
             <FormField Text="Surname">
-                <TextBox Value="@surname" ValueChanged="@(value => surname = value ?? string.Empty)" Immediate="true" aria-label="Profile surname" />
+                <TextInput Value="@surname" ValueChanged="@(value => surname = value ?? string.Empty)" Immediate="true" aria-label="Profile surname" />
             </FormField>
             <FormField Text="Nickname">
-                <TextBox Value="@nickname" ValueChanged="@(value => nickname = value ?? string.Empty)" Immediate="true" aria-label="Profile nickname" />
+                <TextInput Value="@nickname" ValueChanged="@(value => nickname = value ?? string.Empty)" Immediate="true" aria-label="Profile nickname" />
             </FormField>
             <FormField Text="Image link">
-                <TextBox Value="@imageLink" ValueChanged="@(value => imageLink = value ?? string.Empty)" Immediate="true" aria-label="Profile image link" />
+                <TextInput Value="@imageLink" ValueChanged="@(value => imageLink = value ?? string.Empty)" Immediate="true" aria-label="Profile image link" />
             </FormField>
             <FormField Text="Contact">
-                <TextBox Value="@contact" ValueChanged="@(value => contact = value ?? string.Empty)" Immediate="true" aria-label="Profile contact" />
+                <TextInput Value="@contact" ValueChanged="@(value => contact = value ?? string.Empty)" Immediate="true" aria-label="Profile contact" />
             </FormField>
             <FormField Text="Website">
-                <TextBox Value="@website" ValueChanged="@(value => website = value ?? string.Empty)" Immediate="true" aria-label="Profile website" />
+                <TextInput Value="@website" ValueChanged="@(value => website = value ?? string.Empty)" Immediate="true" aria-label="Profile website" />
             </FormField>
             <FormField Text="Role">
-                <TextBox Value="@role" ValueChanged="@(value => role = value ?? string.Empty)" Immediate="true" aria-label="Profile role" />
+                <TextInput Value="@role" ValueChanged="@(value => role = value ?? string.Empty)" Immediate="true" aria-label="Profile role" />
             </FormField>
             <FormField Text="Age">
-                <TextBox Value="@age" ValueChanged="@(value => age = value ?? string.Empty)" Immediate="true" aria-label="Profile age" />
+                <TextInput Value="@age" ValueChanged="@(value => age = value ?? string.Empty)" Immediate="true" aria-label="Profile age" />
             </FormField>
             <FormField Text="Relationship status">
-                <TextBox Value="@relationshipStatus" ValueChanged="@(value => relationshipStatus = value ?? string.Empty)" Immediate="true" aria-label="Profile relationship status" />
+                <TextInput Value="@relationshipStatus" ValueChanged="@(value => relationshipStatus = value ?? string.Empty)" Immediate="true" aria-label="Profile relationship status" />
             </FormField>
             <FormField Text="Currency">
-                <TextBox Value="@currency" ValueChanged="@(value => currency = value ?? string.Empty)" Immediate="true" aria-label="Profile currency" />
+                <TextInput Value="@currency" ValueChanged="@(value => currency = value ?? string.Empty)" Immediate="true" aria-label="Profile currency" />
             </FormField>
             <FormField Text="Approval mode">
-                <TextBox Value="@approvalMode" ValueChanged="@(value => approvalMode = value ?? string.Empty)" Immediate="true" aria-label="Profile approval mode" />
+                <TextInput Value="@approvalMode" ValueChanged="@(value => approvalMode = value ?? string.Empty)" Immediate="true" aria-label="Profile approval mode" />
             </FormField>
             <FormField Text="Simulation clock">
-                <TextBox Value="@simulationClock" ValueChanged="@(value => simulationClock = value ?? string.Empty)" Immediate="true" aria-label="Profile simulation clock" />
+                <TextInput Value="@simulationClock" ValueChanged="@(value => simulationClock = value ?? string.Empty)" Immediate="true" aria-label="Profile simulation clock" />
             </FormField>
         </Grid>
         <FormField Text="Bio">
-            <TextArea Value="@bio" ValueChanged="@(value => bio = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Profile bio" />
+            <TextAreaInput Value="@bio" ValueChanged="@(value => bio = value ?? string.Empty)" Immediate="true" Rows="5" aria-label="Profile bio" />
         </FormField>
 
         <Cluster Gap="LayoutGap.Small" JustifyContent="JustifyContent.End">
             <PageHeaderActionButton Icon="save"
                                     Label="@SaveButtonText"
                                     TooltipText="@SaveButtonText"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Click="SubmitAsync" />
             <PageHeaderActionButton Icon="close"
                                     Label="Cancel"
                                     TooltipText="Cancel profile edit"
                                     Variant="Variant.Outlined"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Click="CancelAsync" />
         </Cluster>
 </Stack>

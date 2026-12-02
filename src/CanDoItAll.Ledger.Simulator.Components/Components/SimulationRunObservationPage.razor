@@ -17,8 +17,8 @@
             <Cluster Gap="LayoutGap.Small">
                 <StatusBadge Text="@DisplayStatus(Selected.Run.Status)" Tone="@LifecycleTone(Selected.Run.Status)" />
                 <StatusBadge Text="@($"{Selected.Run.CurrentStep}/{Selected.Run.TotalSteps}")" Tone="info" />
-                <Button Text="@PauseResumeText" Icon="@PauseResumeIcon" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small" Disabled="@(!CanPauseOrResume)" Click="@PauseOrResumeAsync" />
-                <Button Text="Stop" Icon="stop" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small" Disabled="@(!CanStop)" Click="@(() => CommandRequested.InvokeAsync(SimulationRunCommandKind.Stop))" />
+                <Button Text="@PauseResumeText" Icon="@PauseResumeIcon" Tone="ButtonTone.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small" Disabled="@(!CanPauseOrResume)" Click="@PauseOrResumeAsync" />
+                <Button Text="Stop" Icon="stop" Tone="ButtonTone.Secondary" Variant="Variant.Outlined" Size="ButtonSize.Small" Disabled="@(!CanStop)" Click="@(() => CommandRequested.InvokeAsync(SimulationRunCommandKind.Stop))" />
             </Cluster>
         </Split>
     </Header>
@@ -37,7 +37,7 @@
             </ListHeader>
             <ListContent>
                 <Stack GapScale="LayoutGap.Small">
-                    <TextBox Value="@runSearch"
+                    <TextInput Value="@runSearch"
                              ValueChanged="@(value => runSearch = value ?? string.Empty)"
                              Immediate="true"
                              Placeholder="Search runs..."
@@ -120,7 +120,7 @@
                             <div class="mt-3">
                             <Stack GapScale="LayoutGap.Medium">
                                 <Grid ColumnsMd="2" Gap="LayoutGap.Medium" role="group" aria-label="Intervention type">
-                                    <Button Look="ButtonLook.SheetCardGhost"
+                                    <Button Variant="Variant.Text"
                                             Class="h-full w-full items-start justify-start text-left"
                                             Style="@ChoiceCardStyle(pendingInterventionKind == SimulationRunInterventionKind.DemandChange)"
                                             aria-pressed="@(pendingInterventionKind == SimulationRunInterventionKind.DemandChange ? "true" : "false")"
@@ -134,7 +134,7 @@
                                             <TextBlock TextStyle="TextStyle.Body2" Value="Forecast quantity or multiplier" />
                                         </Stack>
                                     </Button>
-                                    <Button Look="ButtonLook.SheetCardGhost"
+                                    <Button Variant="Variant.Text"
                                             Class="h-full w-full items-start justify-start text-left"
                                             Style="@ChoiceCardStyle(pendingInterventionKind == SimulationRunInterventionKind.CapacityExpansion)"
                                             aria-pressed="@(pendingInterventionKind == SimulationRunInterventionKind.CapacityExpansion ? "true" : "false")"
@@ -152,12 +152,15 @@
 
                                 <Grid ColumnTemplate="repeat(auto-fit, minmax(12rem, 1fr))" Gap="LayoutGap.Medium">
                                     <FormField Text="@InterventionTargetLabel">
-                                        <DropDown TValue="string"
-                                                  Data="InterventionTargetOptions"
-                                                  Value="@interventionTargetId"
-                                                  ValueChanged="@(value => interventionTargetId = value ?? string.Empty)"
-                                                  Placeholder="Choose a target"
-                                                  aria-label="@InterventionTargetLabel" />
+                                        <SelectInput TValue="string"
+                                                     Value="@interventionTargetId"
+                                                     ValueChanged="@(value => interventionTargetId = value ?? string.Empty)"
+                                                     aria-label="@InterventionTargetLabel">
+                                            <option value="" disabled>Choose a target</option>
+                                            @foreach (var choice in InterventionTargetOptions) {
+                                                <option value="@choice">@choice</option>
+                                            }
+                                        </SelectInput>
                                     </FormField>
                                     <FormField Text="Effective date">
                                         <input type="date"
@@ -171,12 +174,12 @@
                                     @if (pendingInterventionKind == SimulationRunInterventionKind.DemandChange)
                                     {
                                         <FormField Text="Multiplier">
-                                            <TextBox Value="@interventionMultiplier"
+                                            <TextInput Value="@interventionMultiplier"
                                                      ValueChanged="@(value => interventionMultiplier = value ?? string.Empty)"
                                                      Immediate="true" />
                                         </FormField>
                                         <FormField Text="Quantity delta">
-                                            <TextBox Value="@interventionQuantityDelta"
+                                            <TextInput Value="@interventionQuantityDelta"
                                                      ValueChanged="@(value => interventionQuantityDelta = value ?? string.Empty)"
                                                      Immediate="true" />
                                         </FormField>
@@ -184,18 +187,18 @@
                                     else
                                     {
                                         <FormField Text="CapEx amount">
-                                            <TextBox Value="@interventionAmount"
+                                            <TextInput Value="@interventionAmount"
                                                      ValueChanged="@(value => interventionAmount = value ?? string.Empty)"
                                                      Immediate="true" />
                                         </FormField>
                                         <FormField Text="Depreciation months">
-                                            <TextBox Value="@interventionDepreciationMonths"
+                                            <TextInput Value="@interventionDepreciationMonths"
                                                      ValueChanged="@(value => interventionDepreciationMonths = value ?? string.Empty)"
                                                      Immediate="true" />
                                         </FormField>
                                     }
                                     <FormField Text="Reason">
-                                        <TextBox Value="@interventionReason"
+                                        <TextInput Value="@interventionReason"
                                                  ValueChanged="@(value => interventionReason = value ?? string.Empty)"
                                                  Immediate="true" />
                                     </FormField>
@@ -210,7 +213,7 @@
                                 }
 
                                 <Cluster JustifyContent="JustifyContent.End" Gap="LayoutGap.Small">
-                                    <Button Text="Reset" Icon="restart_alt" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Click="@ResetInterventionForm" />
+                                    <Button Text="Reset" Icon="restart_alt" Tone="ButtonTone.Secondary" Variant="Variant.Outlined" Click="@ResetInterventionForm" />
                                     <Button Text="Apply" Icon="playlist_add_check" Disabled="@(!CanSubmitIntervention)" Click="@ApplyInterventionAsync" data-testid="simulation-apply-intervention" />
                                 </Cluster>
                             </Stack>
@@ -359,18 +362,20 @@
                         <TabsItem Text="Issues" Icon="report_problem" BadgeText="@Selected.Observation.Issues.Count.ToString(CultureInfo.InvariantCulture)">
                             <Stack GapScale="LayoutGap.Medium" data-testid="simulation-run-issues-tab">
                                 <Grid ColumnTemplate="minmax(12rem, 1fr) minmax(10rem, 0.45fr) auto" Gap="LayoutGap.Small" AlignItems="AlignItems.End">
-                                    <TextBox Value="@issueSearch"
+                                    <TextInput Value="@issueSearch"
                                              ValueChanged="@(value => issueSearch = value ?? string.Empty)"
                                              Immediate="true"
                                              Placeholder="Search issues..."
                                              aria-label="Search run issues" />
-                                    <DropDown TValue="string"
-                                              Data="IssueSeverityOptions"
-                                              Placeholder="All severities"
-                                              AllowClear="true"
-                                              Value="@selectedIssueSeverity"
-                                              ValueChanged="@(value => selectedIssueSeverity = value)"
-                                              aria-label="Filter issues by severity" />
+                                    <SelectInput TValue="string"
+                                                 Value="@selectedIssueSeverity"
+                                                 ValueChanged="@(value => selectedIssueSeverity = value)"
+                                                 aria-label="Filter issues by severity">
+                                        <option value="">All severities</option>
+                                        @foreach (var choice in IssueSeverityOptions) {
+                                            <option value="@choice">@choice</option>
+                                        }
+                                    </SelectInput>
                                     <CompactStat Label="Matches" Value="@FilteredIssues.Count.ToString(CultureInfo.InvariantCulture)" />
                                 </Grid>
                                 <DataGrid TItem="SimulationIssue" Data="FilteredIssues" AllowPaging="true" PageSize="8">

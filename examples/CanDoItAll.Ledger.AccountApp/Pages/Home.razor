@@ -30,7 +30,7 @@
                                  Description="Use the password for the encrypted account stored in this browser.">
                         <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch">
                             <FormField Text="Vault password">
-                                <TextBox type="password"
+                                <TextInput type="password"
                                          Immediate="true"
                                          @bind-Value="Session.UnlockPassword"
                                          autocomplete="current-password"
@@ -43,7 +43,7 @@
                                         data-testid="unlock-account" />
                                 <Button Text="Cancel"
                                         Variant="Variant.Outlined"
-                                        ButtonStyle="ButtonStyle.Secondary"
+                                        Tone="ButtonTone.Secondary"
                                         Click="CancelUnlockAsync"
                                         data-testid="unlock-cancel" />
                             </Cluster>
@@ -72,7 +72,7 @@
                             <Button Text="Keep account"
                                     Icon="close"
                                     Variant="Variant.Text"
-                                    ButtonStyle="ButtonStyle.Secondary"
+                                    Tone="ButtonTone.Secondary"
                                     Click="CloseResetRecoveryDialog"
                                     aria-label="Keep account"
                                     data-testid="reset-recovery-close" />
@@ -101,20 +101,20 @@
                                     <Cluster Gap="LayoutGap.Small">
                                         <Button Text="Continue reset check"
                                                 Icon="timer"
-                                                ButtonStyle="ButtonStyle.Danger"
+                                                Tone="ButtonTone.Danger"
                                                 Disabled="@(!CanContinueResetRecovery)"
                                                 Click="ContinueResetRecovery"
                                                 data-testid="reset-recovery-continue" />
                                         <Button Text="Keep account"
                                                 Variant="Variant.Outlined"
-                                                ButtonStyle="ButtonStyle.Secondary"
+                                                Tone="ButtonTone.Secondary"
                                                 Click="CloseResetRecoveryDialog" />
                                     </Cluster>
                                 }
                                 else
                                 {
                                     <FormField Text="@ResetConfirmationPrompt">
-                                        <TextBox Immediate="true"
+                                        <TextInput Immediate="true"
                                                  @bind-Value="Session.ResetConfirmation"
                                                  Disabled="@ResetCountdownActive"
                                                  autocomplete="off"
@@ -131,13 +131,13 @@
                                     <Cluster Gap="LayoutGap.Small">
                                         <Button Text="Reset local vault"
                                                 Icon="delete_forever"
-                                                ButtonStyle="ButtonStyle.Danger"
+                                                Tone="ButtonTone.Danger"
                                                 Disabled="@(!CanExecuteResetRecovery)"
                                                 Click="ExecuteResetRecoveryAsync"
                                                 data-testid="reset-local-vault" />
                                         <Button Text="Keep account"
                                                 Variant="Variant.Outlined"
-                                                ButtonStyle="ButtonStyle.Secondary"
+                                                Tone="ButtonTone.Secondary"
                                                 Click="CloseResetRecoveryDialog" />
                                     </Cluster>
                                 }
@@ -168,20 +168,20 @@
                         <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch">
                             <Grid ColumnsLg="3" Gap="LayoutGap.Medium">
                                 <FormField Text="Account name">
-                                    <TextBox Immediate="true"
+                                    <TextInput Immediate="true"
                                              @bind-Value="Session.AccountName"
                                              autocomplete="username"
                                              data-testid="account-name" />
                                 </FormField>
                                 <FormField Text="Private key password">
-                                    <TextBox type="password"
+                                    <TextInput type="password"
                                              Immediate="true"
                                              @bind-Value="Session.CreatePassword"
                                              autocomplete="new-password"
                                              data-testid="create-password" />
                                 </FormField>
                                 <FormField Text="Confirm password">
-                                    <TextBox type="password"
+                                    <TextInput type="password"
                                              Immediate="true"
                                              @bind-Value="Session.CreateConfirmPassword"
                                              autocomplete="new-password"
@@ -241,7 +241,7 @@
                                     @if (importMode == AccountImportMode.Backup)
                                     {
                                         <FormField Text="Backup JSON">
-                                            <TextArea Rows="10"
+                                            <TextAreaInput Rows="10"
                                                       Immediate="true"
                                                       @bind-Value="Session.ImportBackupJson"
                                                       data-testid="backup-import-json" />
@@ -251,19 +251,19 @@
                                     {
                                         <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
                                             <FormField Text="Display name">
-                                                <TextBox Immediate="true"
+                                                <TextInput Immediate="true"
                                                          @bind-Value="Session.PastedKeyName"
                                                          data-testid="pasted-key-name" />
                                             </FormField>
                                             <FormField Text="Public key material base64">
-                                                <TextArea Rows="5"
+                                                <TextAreaInput Rows="5"
                                                           Immediate="true"
                                                           @bind-Value="Session.PastedPublicKeyBase64"
                                                           data-testid="pasted-public-key" />
                                             </FormField>
                                         </Grid>
                                         <FormField Text="Private key material base64">
-                                            <TextArea Rows="6"
+                                            <TextAreaInput Rows="6"
                                                       Immediate="true"
                                                       @bind-Value="Session.PastedPrivateKeyBase64"
                                                       data-testid="pasted-private-key" />
@@ -277,21 +277,21 @@
                                     @if (importMode == AccountImportMode.Backup)
                                     {
                                         <FormField Text="Backup password">
-                                            <TextBox type="password"
+                                            <TextInput type="password"
                                                      Immediate="true"
                                                      @bind-Value="Session.ImportBackupPassword"
                                                      autocomplete="current-password"
                                                      data-testid="backup-import-password" />
                                         </FormField>
                                         <FormField Text="New vault password">
-                                            <TextBox type="password"
+                                            <TextInput type="password"
                                                      Immediate="true"
                                                      @bind-Value="Session.ImportNewPassword"
                                                      autocomplete="new-password"
                                                      data-testid="backup-new-password" />
                                         </FormField>
                                         <FormField Text="Confirm new password">
-                                            <TextBox type="password"
+                                            <TextInput type="password"
                                                      Immediate="true"
                                                      @bind-Value="Session.ImportConfirmPassword"
                                                      autocomplete="new-password"
@@ -301,14 +301,14 @@
                                     else
                                     {
                                         <FormField Text="New vault password">
-                                            <TextBox type="password"
+                                            <TextInput type="password"
                                                      Immediate="true"
                                                      @bind-Value="Session.PastedKeyPassword"
                                                      autocomplete="new-password"
                                                      data-testid="pasted-key-password" />
                                         </FormField>
                                         <FormField Text="Confirm password">
-                                            <TextBox type="password"
+                                            <TextInput type="password"
                                                      Immediate="true"
                                                      @bind-Value="Session.PastedKeyConfirmPassword"
                                                      autocomplete="new-password"
@@ -366,7 +366,7 @@
                     OnClose="DismissBackupDialog"
                     TestId="backup-export">
                 <ChildContent>
-                    <TextArea Value="@Session.BackupJson" ReadOnly="true" Rows="10" />
+                    <TextAreaInput Value="@Session.BackupJson" ReadOnly="true" Rows="10" />
                 </ChildContent>
             </Dialog>
         }

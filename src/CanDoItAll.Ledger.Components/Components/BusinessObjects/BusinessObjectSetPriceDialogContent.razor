@@ -23,18 +23,19 @@
 
         <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
             <FormField Text="Sale mode">
-                <DropDown TValue="string"
-                          Data="@SaleModeOptions"
-                          TextProperty="Text"
-                          ValueProperty="Value"
-                          Value="@saleModeKey"
-                          ValueChanged="@(value => saleModeKey = value ?? nameof(BusinessObjectSaleMode.Original))"
-                          data-testid="bo-sale-mode"
-                          aria-label="Sale mode" />
+                <SelectInput TValue="string"
+                             Value="@saleModeKey"
+                             ValueChanged="@(value => saleModeKey = value ?? nameof(BusinessObjectSaleMode.Original))"
+                             data-testid="bo-sale-mode"
+                             aria-label="Sale mode">
+                    @foreach (var choice in SaleModeOptions) {
+                        <option value="@choice.Value">@choice.Text</option>
+                    }
+                </SelectInput>
             </FormField>
 
             <FormField Text="Price amount">
-                <TextBox Value="@priceAmount"
+                <TextInput Value="@priceAmount"
                          ValueChanged="@(value => priceAmount = value ?? string.Empty)"
                          Immediate="true"
                          Placeholder="100"
@@ -53,7 +54,7 @@
             @if (IsCopyMode)
             {
                 <FormField Text="Max copies">
-                    <TextBox Value="@maxClones"
+                    <TextInput Value="@maxClones"
                              ValueChanged="@(value => maxClones = value ?? string.Empty)"
                              Immediate="true"
                              Placeholder="10"
@@ -70,15 +71,15 @@
                     <CopyableMonoValue Value="@BuyLink" StartChars="48" EndChars="16" AriaLabel="Copy buy link" />
                 </Cluster>
                 <ToolbarActions>
-                    <CopyButton Text="Copy" Value="@BuyLink" ButtonStyle="ButtonStyle.Secondary" />
+                    <CopyButton Text="Copy" Value="@BuyLink" Tone="ButtonTone.Secondary" />
                 </ToolbarActions>
             </ToolbarRow>
         </Toolbar>
 
         <Cluster Gap="LayoutGap.Small" Wrap="FlexWrap.Wrap">
             <Button Text="Set Sale" Icon="sell" Click="SubmitAsync" data-testid="bo-set-sale-submit" />
-            <Button Text="Clear Sale" Icon="money_off" Variant="Variant.Outlined" ButtonStyle="ButtonStyle.Warning" Click="ClearAsync" data-testid="bo-clear-sale" />
-            <Button Text="Cancel" Icon="close" Variant="Variant.Outlined" ButtonStyle="ButtonStyle.Secondary" Click="CancelAsync" />
+            <Button Text="Clear Sale" Icon="money_off" Variant="Variant.Outlined" Tone="ButtonTone.Warning" Click="ClearAsync" data-testid="bo-clear-sale" />
+            <Button Text="Cancel" Icon="close" Variant="Variant.Outlined" Tone="ButtonTone.Secondary" Click="CancelAsync" />
         </Cluster>
 </Stack>
 

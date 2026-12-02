@@ -6,7 +6,7 @@
     <Grid ColumnTemplate="minmax(0, 1fr) auto auto"
           Gap="LayoutGap.Tiny"
           AlignItems="AlignItems.Center">
-        <TextBox Value="@Value"
+        <TextInput Value="@Value"
                  ValueChanged="@(EventCallback.Factory.Create<string?>(this, ValueChanged))"
                  Immediate="true"
                  Placeholder="@Placeholder"

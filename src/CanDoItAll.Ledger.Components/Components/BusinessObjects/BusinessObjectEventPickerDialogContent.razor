@@ -11,7 +11,7 @@
             <ChildContent>
                 <Stack GapScale="LayoutGap.Medium">
                 <FormField Text="Search events">
-                    <TextBox Value="@searchText"
+                    <TextInput Value="@searchText"
                              ValueChanged="@(value => searchText = value ?? string.Empty)"
                              Immediate="true"
                              Placeholder="Name, location, owner, BO id"
@@ -49,7 +49,7 @@
             <SectionCard Title="Load by hash" Description="Resolve an event directly from its business-object id or transaction hash.">
                 <Stack GapScale="LayoutGap.Medium">
                     <FormField Text="Event BO id or transaction hash">
-                        <TextBox Value="@lookupText"
+                        <TextInput Value="@lookupText"
                                  ValueChanged="@(value => lookupText = value ?? string.Empty)"
                                  Immediate="true"
                                  Placeholder="transaction-hash:output-index or transaction hash"
@@ -59,7 +59,7 @@
                     <Cluster Gap="LayoutGap.Small">
                         <Button Text="Load Event"
                                 Icon="travel_explore"
-                                ButtonStyle="ButtonStyle.Secondary"
+                                Tone="ButtonTone.Secondary"
                                 Disabled="@(!CanLookup)"
                                 Click="LookupAsync"
                                 data-testid="cda-event-lookup-button" />
@@ -111,7 +111,7 @@
         <Button Text="Cancel" Icon="close" Variant="Variant.Outlined" Click="CancelAsync" />
         <Button Text="Use Event"
                 Icon="check"
-                ButtonStyle="ButtonStyle.Secondary"
+                Tone="ButtonTone.Secondary"
                 Disabled="@(selectedEvent is null)"
                 Click="UseSelectedAsync"
                 data-testid="cda-event-picker-use" />

@@ -14,7 +14,7 @@
     </ListHeader>
     <ListContent>
         <Stack GapScale="LayoutGap.Small" Class="w-full min-w-0">
-            <TextBox Value="@scheduleSearch"
+            <TextInput Value="@scheduleSearch"
                      ValueChanged="@(value => scheduleSearch = value ?? string.Empty)"
                      Immediate="true"
                      Placeholder="Search schedules..."
@@ -125,27 +125,29 @@
             <TabsItem Text="Approval queue" Icon="approval" BadgeText="@FilteredTimelineRows.Count.ToString(CultureInfo.InvariantCulture)">
                 <Stack GapScale="LayoutGap.Medium">
                     <Grid ColumnTemplate="repeat(auto-fit, minmax(10rem, 1fr))" Gap="LayoutGap.Small">
-                        <TextBox Value="@queueSearch"
+                        <TextInput Value="@queueSearch"
                                  ValueChanged="@(value => queueSearch = value ?? string.Empty)"
                                  Immediate="true"
                                  Placeholder="Search queue..."
                                  aria-label="Search approval queue" />
-                        <DropDown TValue="string"
-                                  Data="QueueBusinessUnitOptions"
-                                  TextProperty="Text"
-                                  ValueProperty="Value"
-                                  Placeholder="All business units"
-                                  AllowClear="true"
-                                  Value="@selectedQueueBusinessUnit"
-                                  ValueChanged="@(value => selectedQueueBusinessUnit = value)"
-                                  aria-label="Filter queue by business unit" />
-                        <DropDown TValue="string"
-                                  Data="QueueApprovalOptions"
-                                  Placeholder="All approval states"
-                                  AllowClear="true"
-                                  Value="@selectedQueueApproval"
-                                  ValueChanged="@(value => selectedQueueApproval = value)"
-                                  aria-label="Filter queue by approval state" />
+                        <SelectInput TValue="string"
+                                     Value="@selectedQueueBusinessUnit"
+                                     ValueChanged="@(value => selectedQueueBusinessUnit = value)"
+                                     aria-label="Filter queue by business unit">
+                            <option value="">All business units</option>
+                            @foreach (var choice in QueueBusinessUnitOptions) {
+                                <option value="@choice.Value">@choice.Text</option>
+                            }
+                        </SelectInput>
+                        <SelectInput TValue="string"
+                                     Value="@selectedQueueApproval"
+                                     ValueChanged="@(value => selectedQueueApproval = value)"
+                                     aria-label="Filter queue by approval state">
+                            <option value="">All approval states</option>
+                            @foreach (var choice in QueueApprovalOptions) {
+                                <option value="@choice">@choice</option>
+                            }
+                        </SelectInput>
                         <label class="min-w-0 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
                             From
                             <input type="date"
@@ -189,7 +191,7 @@
                     <DataGridColumn TItem="FinancialScheduleTimelineRow" Title="Schedule">
                         <Template Context="row">
                             <Button Text="@row.Schedule"
-                                    ButtonStyle="ButtonStyle.Info"
+                                    Tone="ButtonTone.Info"
                                     Variant="Variant.Text"
                                     Size="ButtonSize.Small"
                                     Click="@(() => SelectSchedule(row.ScheduleId))"

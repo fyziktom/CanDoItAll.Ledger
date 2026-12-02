@@ -18,7 +18,7 @@
             </ListHeader>
             <ListContent>
                 <Stack GapScale="LayoutGap.Small">
-                    <TextBox Value="@projectSearch"
+                    <TextInput Value="@projectSearch"
                              ValueChanged="@(value => projectSearch = value ?? string.Empty)"
                              Immediate="true"
                              Placeholder="Search projects or scenarios..."
@@ -141,7 +141,7 @@
             <Cluster Gap="LayoutGap.Small" role="group" aria-label="Run mode">
                 <Button Text="Full horizon"
                         Icon="fast_forward"
-                        ButtonStyle="@(pendingRunMode == SimulationRunMode.Automatic ? ButtonStyle.Info : ButtonStyle.Secondary)"
+                        Tone="@(pendingRunMode == SimulationRunMode.Automatic ? ButtonTone.Info : ButtonTone.Secondary)"
                         Variant="@(pendingRunMode == SimulationRunMode.Automatic ? Variant.Filled : Variant.Outlined)"
                         Size="ButtonSize.Small"
                         aria-pressed="@(pendingRunMode == SimulationRunMode.Automatic ? "true" : "false")"
@@ -149,7 +149,7 @@
                         Click="@(() => pendingRunMode = SimulationRunMode.Automatic)" />
                 <Button Text="Manual steps"
                         Icon="step_over"
-                        ButtonStyle="@(pendingRunMode == SimulationRunMode.Manual ? ButtonStyle.Info : ButtonStyle.Secondary)"
+                        Tone="@(pendingRunMode == SimulationRunMode.Manual ? ButtonTone.Info : ButtonTone.Secondary)"
                         Variant="@(pendingRunMode == SimulationRunMode.Manual ? Variant.Filled : Variant.Outlined)"
                         Size="ButtonSize.Small"
                         aria-pressed="@(pendingRunMode == SimulationRunMode.Manual ? "true" : "false")"
@@ -168,7 +168,7 @@
     </ChildContent>
     <Footer>
         <Cluster JustifyContent="JustifyContent.End" Gap="LayoutGap.Small">
-            <Button Text="Cancel" ButtonStyle="ButtonStyle.Secondary" Variant="Variant.Outlined" Click="@CloseRunDialog" />
+            <Button Text="Cancel" Tone="ButtonTone.Secondary" Variant="Variant.Outlined" Click="@CloseRunDialog" />
             <Button Text="Start run" Icon="play_arrow" Click="@RunSelectedProjectAsync" IsBusy="@IsLaunchOverlayVisible" data-testid="simulation-start-confirm" />
         </Cluster>
     </Footer>

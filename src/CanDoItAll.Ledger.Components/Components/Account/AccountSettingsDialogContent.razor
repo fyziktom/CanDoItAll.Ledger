@@ -22,13 +22,14 @@
         </ToolbarRow>
     </Toolbar>
     <FormField Text="Frequent tag source">
-        <DropDown TValue="TagSuggestionSource"
-                  Data="SuggestionSourceOptions"
-                  TextProperty="Text"
-                  ValueProperty="Value"
-                  Value="@suggestionSource"
-                  ValueChanged="@((TagSuggestionSource value) => OnSuggestionSourceChanged(value))"
-                  aria-label="Frequent tag source" />
+        <SelectInput TValue="TagSuggestionSource"
+                     Value="@suggestionSource"
+                     ValueChanged="@((TagSuggestionSource value) => OnSuggestionSourceChanged(value))"
+                     aria-label="Frequent tag source">
+            @foreach (var choice in SuggestionSourceOptions) {
+                <option value="@choice.Value">@choice.Text</option>
+            }
+        </SelectInput>
     </FormField>
 </Stack>
 

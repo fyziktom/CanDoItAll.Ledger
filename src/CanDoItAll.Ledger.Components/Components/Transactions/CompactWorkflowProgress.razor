@@ -15,7 +15,7 @@
             {
                 <Button Text="@StepText(stepIndex)"
                         Size="ButtonSize.Small"
-                        ButtonStyle="ButtonStyle.Secondary"
+                        Tone="ButtonTone.Secondary"
                         Variant="@(stepIndex == CurrentValue ? Variant.Filled : Variant.Outlined)"
                         Click="@(() => SelectStepAsync(stepIndex))"
                         aria-current="@(stepIndex == CurrentValue ? "step" : null)" />

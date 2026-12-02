@@ -79,7 +79,7 @@
                                 @Session.StatusMessage
                             </Alert>
                             <FormField Text="Vault password">
-                                <TextBox type="password"
+                                <TextInput type="password"
                                          Immediate="true"
                                          @bind-Value="Session.UnlockPassword"
                                          autocomplete="current-password"
@@ -101,26 +101,26 @@
                              Description="Restore an existing account into a new encrypted browser vault.">
                     <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch" data-testid="buy-import-backup">
                         <FormField Text="Backup JSON">
-                            <TextArea Rows="8"
+                            <TextAreaInput Rows="8"
                                       Immediate="true"
                                       @bind-Value="Session.ImportBackupJson"
                                       data-testid="buy-backup-import-json" />
                         </FormField>
                         <Grid ColumnsLg="3" Gap="LayoutGap.Medium">
                             <FormField Text="Backup password">
-                                <TextBox type="password"
+                                <TextInput type="password"
                                          Immediate="true"
                                          @bind-Value="Session.ImportBackupPassword"
                                          data-testid="buy-backup-import-password" />
                             </FormField>
                             <FormField Text="New vault password">
-                                <TextBox type="password"
+                                <TextInput type="password"
                                          Immediate="true"
                                          @bind-Value="Session.ImportNewPassword"
                                          data-testid="buy-backup-new-password" />
                             </FormField>
                             <FormField Text="Confirm new password">
-                                <TextBox type="password"
+                                <TextInput type="password"
                                          Immediate="true"
                                          @bind-Value="Session.ImportConfirmPassword"
                                          data-testid="buy-backup-confirm-password" />

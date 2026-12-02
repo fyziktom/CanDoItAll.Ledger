@@ -17,9 +17,9 @@
     <ProjectReference Include="..\CanDoItAll.Ledger.Storage.InMemory\CanDoItAll.Ledger.Storage.InMemory.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CanDoItAll.Components.BaseLib" />
-    <PackageReference Include="CanDoItAll.Components.Charts" />
-    <PackageReference Include="CanDoItAll.Components.Mermaid" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.BaseLib/CanDoItAll.Components.BaseLib.csproj" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.Charts/CanDoItAll.Components.Charts.csproj" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.Mermaid/CanDoItAll.Components.Mermaid.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />

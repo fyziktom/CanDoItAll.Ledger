@@ -14,7 +14,7 @@
                 </Steps>
 
                 <FormField Text="Account name">
-                    <TextBox Value="@Model.AccountName" aria-label="Account name" />
+                    <TextInput Value="@Model.AccountName" aria-label="Account name" />
                 </FormField>
                 <FormField Text="Private key password">
                     <Password Value="**********" aria-label="Private key password" />
@@ -30,7 +30,7 @@
 
                 <Cluster Gap="LayoutGap.Small">
                     <Button Text="Import backup" Icon="upload_file" Variant="Variant.Outlined" Click="ImportBackupRequested" />
-                    <Button Text="Finish setup" Icon="check_circle" ButtonStyle="ButtonStyle.Secondary" Click="CreateAccountRequested" />
+                    <Button Text="Finish setup" Icon="check_circle" Tone="ButtonTone.Secondary" Click="CreateAccountRequested" />
                 </Cluster>
                 <Cluster Gap="LayoutGap.Small">
                     <Button Text="Import private key" Icon="key" Variant="Variant.Outlined" Click="ImportPastedPrivateKeyRequested" />
@@ -50,7 +50,7 @@
                         </Stack>
                     </Cluster>
                 </SurfaceCard>
-                <Button Text="Backup account" Icon="download" ButtonStyle="ButtonStyle.Secondary" Click="BackupAccountRequested" />
+                <Button Text="Backup account" Icon="download" Tone="ButtonTone.Secondary" Click="BackupAccountRequested" />
                 <Button Text="Add SubAccount" Icon="add" Variant="Variant.Outlined" Click="CreateSubAccountRequested" />
             </Stack>
         </SectionCard>

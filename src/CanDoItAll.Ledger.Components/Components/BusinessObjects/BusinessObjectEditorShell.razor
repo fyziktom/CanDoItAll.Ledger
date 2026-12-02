@@ -4,28 +4,28 @@
     <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
         <Stack GapScale="LayoutGap.Small">
             <FormField Text="Object id">
-                <TextBox Value="@Editor.ObjectId.Value" aria-label="Object id" />
+                <TextInput Value="@Editor.ObjectId.Value" aria-label="Object id" />
             </FormField>
             <FormField Text="Object type">
-                <TextBox Value="@Editor.ObjectType" aria-label="Object type" />
+                <TextInput Value="@Editor.ObjectType" aria-label="Object type" />
             </FormField>
             <FormField Text="Schema version">
-                <TextBox Value="@Editor.SchemaVersion" aria-label="Schema version" />
+                <TextInput Value="@Editor.SchemaVersion" aria-label="Schema version" />
             </FormField>
             <FormField Text="Effective time">
-                <TextBox Value="@FormatTime(Editor.EffectiveTimeUtc)" aria-label="Effective time" />
+                <TextInput Value="@FormatTime(Editor.EffectiveTimeUtc)" aria-label="Effective time" />
             </FormField>
         </Stack>
         <Stack GapScale="LayoutGap.Small">
             <FormField Text="Owner address">
-                <TextBox Value="@Editor.OwnerAddress.Value" aria-label="Owner address" />
+                <TextInput Value="@Editor.OwnerAddress.Value" aria-label="Owner address" />
             </FormField>
             <FormField Text="State JSON">
-                <TextArea Value="@Editor.StateJson" Rows="10" aria-label="State JSON" />
+                <TextAreaInput Value="@Editor.StateJson" Rows="10" aria-label="State JSON" />
             </FormField>
             <Cluster Gap="LayoutGap.Small">
                 <Button Text="Validate" Icon="fact_check" Variant="Variant.Outlined" Click="ValidateRequested" />
-                <Button Text="Stage update" Icon="playlist_add_check" ButtonStyle="ButtonStyle.Secondary" Click="StageRequested" />
+                <Button Text="Stage update" Icon="playlist_add_check" Tone="ButtonTone.Secondary" Click="StageRequested" />
             </Cluster>
         </Stack>
     </Grid>

@@ -8,8 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
-    <PackageReference Include="CanDoItAll.Components.BaseLib" />
-    <PackageReference Include="CanDoItAll.Components.Charts" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.BaseLib/CanDoItAll.Components.BaseLib.csproj" />
+    <ProjectReference Include="../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.Charts/CanDoItAll.Components.Charts.csproj" />
     <ProjectReference Include="..\CanDoItAll.Ledger.Simulator\CanDoItAll.Ledger.Simulator.csproj" />
   </ItemGroup>
 </Project>

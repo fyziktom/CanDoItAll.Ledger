@@ -1,10 +1,8 @@
 @namespace CanDoItAll.Ledger.Components
 
-<div class="cda-ledger-theme">
-    <Layout FitViewport="true"
-            LockOverflow="true"
-            Class="cda-ledger-shell"
-            data-testid="cda-ledger-shell">
+<Layout FitViewport="true"
+        LockOverflow="true"
+        data-testid="cda-ledger-shell">
     <SideMenu @ref="navigationMenu"
               MenuId="@MenuId"
               @bind-Expanded="navigationExpanded"
@@ -115,8 +113,7 @@
             </ChildContent>
         </PageScaffold>
     </Body>
-    </Layout>
-</div>
+</Layout>
 
 @code {
     private const string MenuId = "economy-account-primary";

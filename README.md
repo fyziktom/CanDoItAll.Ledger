@@ -23,6 +23,8 @@ an audit trail. A work-in-progress Simulator explores how planned project
 financials can later be compared with confirmed ledger activity for analysis and
 forecasting.
 
+Run `git submodule update --init` after cloning or pulling to restore the Components revision used by the WASM and server hosts.
+
 ## Why A Ledger
 
 Agents can act quickly and across many systems. Expense control needs stronger

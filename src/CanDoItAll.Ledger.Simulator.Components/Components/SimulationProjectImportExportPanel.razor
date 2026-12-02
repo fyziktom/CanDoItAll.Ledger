@@ -37,7 +37,7 @@
                     <TextBlock TextStyle="TextStyle.Subtitle1" Value="Export manifest" id="export-manifest-title" />
                     <SmallText Text="Canonical JSON for the currently selected project." />
                 </div>
-                <TextArea Value="@ManifestJson" ReadOnly="true" Rows="10" aria-label="Export manifest JSON" />
+                <TextAreaInput Value="@ManifestJson" ReadOnly="true" Rows="10" aria-label="Export manifest JSON" />
                 <details class="rounded-md border border-slate-200 bg-slate-50 p-3">
                     <summary class="cursor-pointer text-sm font-semibold text-slate-800">Content hashes (@HashRows.Count)</summary>
                     <div class="mt-3">
@@ -62,7 +62,7 @@
                     <TextBlock TextStyle="TextStyle.Subtitle1" Value="Import manifest" id="import-manifest-title" />
                     <SmallText Text="Paste project JSON. Acceptance stays disabled until validation succeeds." />
                 </div>
-                <TextArea Value="@importJson"
+                <TextAreaInput Value="@importJson"
                           ValueChanged="@(value => OnImportJsonChanged(value ?? string.Empty))"
                           Immediate="true"
                           Rows="10"
@@ -71,7 +71,7 @@
                 <Cluster Gap="LayoutGap.Small" JustifyContent="JustifyContent.End">
                     <Button Text="Validate"
                             Icon="rule"
-                            ButtonStyle="ButtonStyle.Secondary"
+                            Tone="ButtonTone.Secondary"
                             Variant="Variant.Outlined"
                             Size="ButtonSize.Small"
                             Disabled="@string.IsNullOrWhiteSpace(importJson)"

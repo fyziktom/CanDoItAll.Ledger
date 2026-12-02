@@ -10,17 +10,17 @@
     <Stack GapScale="LayoutGap.Medium">
         <Grid ColumnsMd="3" Gap="LayoutGap.Medium">
             <FormField Text="Namespace">
-                <TextBox @bind-Value="tokenNamespace" />
+                <TextInput @bind-Value="tokenNamespace" />
             </FormField>
             <FormField Text="Token name">
-                <TextBox @bind-Value="tokenName" />
+                <TextInput @bind-Value="tokenName" />
             </FormField>
             <FormField Text="Amount">
-                <TextBox @bind-Value="amount" />
+                <TextInput @bind-Value="amount" />
             </FormField>
         </Grid>
         <FormField Text="Description">
-            <TextArea @bind-Value="description" Rows="3" />
+            <TextAreaInput @bind-Value="description" Rows="3" />
         </FormField>
     </Stack>
 </DialogScaffold>

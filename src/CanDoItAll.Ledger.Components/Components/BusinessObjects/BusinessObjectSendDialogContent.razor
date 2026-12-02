@@ -10,7 +10,7 @@
 
         <FormField Text="Receiver address">
             <ChildContent>
-                    <TextBox Value="@receiverAddress"
+                    <TextInput Value="@receiverAddress"
                              ValueChanged="@(value => receiverAddress = value ?? string.Empty)"
                              Immediate="true"
                              Placeholder="cdia1..."
@@ -34,14 +34,15 @@
 
         <Grid ColumnsLg="2" Gap="LayoutGap.Medium">
             <FormField Text="Bookmarked address">
-                <DropDown TValue="string"
-                          Data="BookmarkOptions"
-                          TextProperty="Text"
-                          ValueProperty="Value"
-                          Value="@selectedBookmark"
-                          ValueChanged="SelectBookmark"
-                          Placeholder="Choose bookmark"
-                          aria-label="Bookmarked receiver address" />
+                <SelectInput TValue="string"
+                             Value="@selectedBookmark"
+                             ValueChanged="SelectBookmark"
+                             aria-label="Bookmarked receiver address">
+                    <option value="" disabled>Choose bookmark</option>
+                    @foreach (var choice in BookmarkOptions) {
+                        <option value="@choice.Value">@choice.Text</option>
+                    }
+                </SelectInput>
             </FormField>
 
             <CompactStatStrip Class="self-end justify-end">
@@ -53,7 +54,7 @@
 
         <Cluster Gap="LayoutGap.Small">
             <Button Text="Send" Icon="send" Click="SubmitAsync" />
-            <Button Text="Cancel" Icon="close" Variant="Variant.Outlined" ButtonStyle="ButtonStyle.Secondary" Click="CancelAsync" />
+            <Button Text="Cancel" Icon="close" Variant="Variant.Outlined" Tone="ButtonTone.Secondary" Click="CancelAsync" />
         </Cluster>
 </Stack>
 

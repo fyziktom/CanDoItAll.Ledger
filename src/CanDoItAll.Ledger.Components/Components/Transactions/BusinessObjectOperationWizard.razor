@@ -22,7 +22,7 @@
                     </Stack>
                     <Button Text="Change selection"
                             Icon="view_module"
-                            ButtonStyle="ButtonStyle.Secondary"
+                            Tone="ButtonTone.Secondary"
                             Variant="Variant.Outlined"
                             Click="ReopenSelectionAsync"
                             data-testid="bo-change-selection" />
@@ -150,7 +150,7 @@
                Class="w-full items-center justify-between border-t border-slate-200 pt-3">
             <Button Text="Back"
                     Icon="arrow_back"
-                    ButtonStyle="ButtonStyle.Secondary"
+                    Tone="ButtonTone.Secondary"
                     Variant="Variant.Outlined"
                     Click="PreviousStep"
                     data-testid="bo-wizard-back" />
@@ -384,7 +384,7 @@
             <details class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3" open="@expanded">
                 <summary class="cursor-pointer font-semibold text-slate-700">@stateLabel @(required ? "(required)" : "(optional)")</summary>
                 <FormField Text="@stateLabel" Class="mt-3">
-                    <TextArea Value="@ActiveDraft.StateJson"
+                    <TextAreaInput Value="@ActiveDraft.StateJson"
                               ValueChanged="@(EventCallback.Factory.Create<string?>(this, SetStateJsonAsync))"
                               Immediate="true"
                               Rows="4"
@@ -401,7 +401,7 @@
         string placeholder,
         string testId)
         => @<FormField Text="@label">
-            <TextBox Value="@value"
+            <TextInput Value="@value"
                      ValueChanged="@(EventCallback.Factory.Create<string?>(this, changed))"
                      Immediate="true"
                      Placeholder="@placeholder"

@@ -3,8 +3,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
     <Deterministic>true</Deterministic>
-    <CanDoItAllComponentsPackageVersion>0.1.15</CanDoItAllComponentsPackageVersion>
     <CanDoItAllIpfsPackageVersion>0.1.16</CanDoItAllIpfsPackageVersion>
     <Authors Condition="'$(Authors)' == ''">fyziktom</Authors>
     <Copyright Condition="'$(Copyright)' == ''">Copyright (c) 2026 fyziktom</Copyright>

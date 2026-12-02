@@ -3,29 +3,8 @@
 }
 
 .cda-sdk-theme ::deep .cda-sdk-shell {
-    background: #f4f7f2;
-    color: var(--cad-color-text-strong, #17211c);
-}
-
-.cda-sdk-theme ::deep .cda-sdk-shell .cda-copyable-mono-value {
-    align-items: center;
-    display: inline-flex;
-    gap: 0.25rem;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.cda-sdk-theme ::deep .cda-sdk-shell .cda-copyable-mono-value .cda-text-block--mono {
-    color: var(--cad-color-text-strong, #17211c);
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-transform: none;
-}
-
-.cda-sdk-theme ::deep .cda-sdk-shell .cda-copyable-mono-value .cda-copy-button-icon {
-    flex: 0 0 auto;
+    background: var(--tone-surface-soft);
+    color: var(--tone-text-strong);
 }
 
 .cda-sdk-theme ::deep .cda-sdk-shell pre,

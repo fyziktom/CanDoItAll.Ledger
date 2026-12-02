@@ -17,7 +17,7 @@
                                SelectedKeyChanged="SelectFilterAsync"
                                Dense="true" />
                 <FormField Text="Search">
-                    <TextBox Value="@search"
+                    <TextInput Value="@search"
                              ValueChanged="@(value => search = value ?? string.Empty)"
                              Immediate="true"
                              Placeholder="Name, address, or tag"
@@ -37,7 +37,7 @@
                     <Button Text="Add address"
                             Icon="person_add"
                             Size="ButtonSize.Small"
-                            ButtonStyle="ButtonStyle.Secondary"
+                            Tone="ButtonTone.Secondary"
                             Click="OpenAddAddressAsync"
                             data-testid="cda-address-directory-add-button" />
                 }
@@ -102,7 +102,7 @@
                         <PageHeaderActionButton Icon="check"
                                                 Label="Select"
                                                 TooltipText="Select this address"
-                                                ButtonStyle="ButtonStyle.Secondary"
+                                                Tone="ButtonTone.Secondary"
                                                 Click="@(() => SelectAsync(entry))" />
                     }
                     else
@@ -111,13 +111,13 @@
                                                 Label="Save"
                                                 TooltipText="Save address metadata"
                                                 Variant="Variant.Outlined"
-                                                ButtonStyle="ButtonStyle.Secondary"
+                                                Tone="ButtonTone.Secondary"
                                                 Click="@(() => SaveEntryAsync(entry))" />
                         <PageHeaderActionButton Icon="delete"
                                                 Label="Remove"
                                                 TooltipText="Remove address metadata"
                                                 Variant="Variant.Outlined"
-                                                ButtonStyle="ButtonStyle.Warning"
+                                                Tone="ButtonTone.Warning"
                                                 Disabled="@(entry.Kind == AddressDirectoryEntryKind.Own)"
                                                 Click="@(() => RemoveAsync(entry))" />
                     }

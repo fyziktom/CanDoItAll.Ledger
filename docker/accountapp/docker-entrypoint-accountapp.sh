@@ -13,12 +13,22 @@ json_escape() {
 : "${ACCOUNT_APP_ENABLE_IPFS_UPLOADS:=false}"
 : "${ACCOUNT_APP_IPFS_API_BASE_URI:=http://127.0.0.1:5081/ipfs-api/}"
 : "${ACCOUNT_APP_IPFS_GATEWAY_BASE_URI:=http://localhost:5001/}"
-: "${ACCOUNT_APP_IPFS_CONTENT_ENDPOINT_URI:=http://localhost:5093/api/files/content}"
+: "${ACCOUNT_APP_IPFS_CONTENT_ENDPOINT_URI=http://localhost:5093/api/files/content}"
 
 if [ "${ACCOUNT_APP_SCENARIO_ID:-}" = "" ] || [ "${ACCOUNT_APP_SCENARIO_ID:-}" = "__null__" ]; then
     scenario_json="null"
 else
     scenario_json="\"$(json_escape "$ACCOUNT_APP_SCENARIO_ID")\""
+fi
+
+case "$ACCOUNT_APP_ENABLE_IPFS_UPLOADS" in
+    true|false) ;;
+    *) echo "ACCOUNT_APP_ENABLE_IPFS_UPLOADS must be true or false." >&2; exit 1 ;;
+esac
+
+content_endpoint_json=null
+if [ -n "$ACCOUNT_APP_IPFS_CONTENT_ENDPOINT_URI" ]; then
+    content_endpoint_json="\"$(json_escape "$ACCOUNT_APP_IPFS_CONTENT_ENDPOINT_URI")\""
 fi
 
 cat > /usr/share/nginx/html/appsettings.json <<EOF
@@ -33,7 +43,7 @@ cat > /usr/share/nginx/html/appsettings.json <<EOF
     "EnableIpfsUploads": $ACCOUNT_APP_ENABLE_IPFS_UPLOADS,
     "IpfsApiBaseUri": "$(json_escape "$ACCOUNT_APP_IPFS_API_BASE_URI")",
     "IpfsGatewayBaseUri": "$(json_escape "$ACCOUNT_APP_IPFS_GATEWAY_BASE_URI")",
-    "IpfsContentEndpointUri": "$(json_escape "$ACCOUNT_APP_IPFS_CONTENT_ENDPOINT_URI")"
+    "IpfsContentEndpointUri": $content_endpoint_json
   }
 }
 EOF

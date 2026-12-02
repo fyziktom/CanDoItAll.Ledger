@@ -3,7 +3,7 @@
 
 <FormField Text="@Label" ContainerClass="@ContainerClass">
     <Stack GapScale="LayoutGap.Tiny">
-        <TextBox Value="@amountText"
+        <TextInput Value="@amountText"
                  ValueChanged="@(EventCallback.Factory.Create<string?>(this, SetAmountAsync))"
                  Immediate="true"
                  Placeholder="@Placeholder"
