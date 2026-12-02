@@ -6,7 +6,9 @@
 <PageTitle>CanDoItAll AccountApp</PageTitle>
 
 <div class="min-h-screen min-w-0 @(Session.IsUnlocked ? null : "bg-[var(--cad-color-page-bg)]")" data-testid="account-app-root">
-    @if (!Session.IsUnlocked)
+    @if (!vaultLoaded) {
+        <LoadingState Title="Opening account vault" />
+    } else if (!Session.IsUnlocked)
     {
         <main class="account-entry box-border mx-auto min-h-screen w-full max-w-6xl p-3 lg:px-6 lg:py-6" data-testid="account-entry">
             <PageScaffold>
@@ -411,6 +413,7 @@
     [SupplyParameterFromQuery(Name = "view")]
     public string? View { get; set; }
 
+    private bool vaultLoaded;
     private int importStep;
     private AccountImportMode importMode = AccountImportMode.Backup;
     private int unlockCancelCount;
@@ -423,8 +426,10 @@
     private string? dismissedBackupJson;
     private LedgerTransactionDetailsModel? dismissedTransactionDetails;
 
-    protected override async Task OnInitializedAsync()
-        => await Session.InitializeAsync();
+    protected override async Task OnInitializedAsync() {
+        await Session.InitializeAsync();
+        vaultLoaded = true;
+    }
 
     private bool HasBackupMaterial
         => !string.IsNullOrWhiteSpace(Session.ImportBackupJson);
