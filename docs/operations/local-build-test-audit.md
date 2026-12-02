@@ -81,10 +81,11 @@ writes to `artifacts/packages/<version>_<timestamp>` or an exact
 
 Before publishing, inspect the `.nuspec` in `CanDoItAll.Ledger.Components`.
 Its four UI dependencies must be available on the consumer's feed at the
-versions produced by the Components submodule. For this revision, publish
-`CanDoItAll.Components.BaseLib`, `CanDoItAll.Components.Charts`,
-`CanDoItAll.Components.Mermaid` and `CanDoItAll.Components.QRCode` at 0.3.0
-(or a compatible later version) before releasing the Ledger packages.
+versions produced by the Components submodule. For the current 0.3.0 dependency set, make `CanDoItAll.Components.Common`
+available first, then `CanDoItAll.Components.BaseLib`, followed by
+`CanDoItAll.Components.Charts`, `CanDoItAll.Components.Mermaid` and
+`CanDoItAll.Components.QRCode`. Restore a consumer from that feed before
+releasing the Ledger packages.
 A Ledger version override applies only to Ledger-owned packages.
 
 ## Runtime Evidence
