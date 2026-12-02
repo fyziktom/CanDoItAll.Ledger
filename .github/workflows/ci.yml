@@ -61,7 +61,7 @@ jobs:
         run: ./tools/deployment/nugets/Build-NuGets.ps1 -OutputDirectory artifacts/packages/ci
 
       - name: Upload candidate packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ledger-packages
           path: artifacts/packages/ci/*.nupkg
