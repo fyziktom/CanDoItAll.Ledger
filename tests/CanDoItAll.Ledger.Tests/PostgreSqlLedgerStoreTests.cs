@@ -108,7 +108,7 @@ public sealed class PostgreSqlLedgerStoreTests
         }
         finally
         {
-            await TryDeleteDatabaseAsync(factory);
+            await TryDeleteDatabaseAsync(factory, connectionString);
         }
     }
 
@@ -194,7 +194,7 @@ public sealed class PostgreSqlLedgerStoreTests
         }
         finally
         {
-            await TryDeleteDatabaseAsync(factory);
+            await TryDeleteDatabaseAsync(factory, connectionString);
         }
     }
 
@@ -279,7 +279,7 @@ public sealed class PostgreSqlLedgerStoreTests
         }
         finally
         {
-            await TryDeleteDatabaseAsync(factory);
+            await TryDeleteDatabaseAsync(factory, connectionString);
         }
     }
 
@@ -340,9 +340,12 @@ public sealed class PostgreSqlLedgerStoreTests
         }
     }
 
-    private static async Task TryDeleteDatabaseAsync(IDbContextFactory<LedgerDbContext> factory)
+    private static async Task TryDeleteDatabaseAsync(
+        IDbContextFactory<LedgerDbContext> factory,
+        string connectionString)
     {
-        NpgsqlConnection.ClearAllPools();
+        using var pooledConnection = new NpgsqlConnection(connectionString);
+        NpgsqlConnection.ClearPool(pooledConnection);
         try
         {
             await using LedgerDbContext cleanupDb = await factory.CreateDbContextAsync(CancellationToken.None);
