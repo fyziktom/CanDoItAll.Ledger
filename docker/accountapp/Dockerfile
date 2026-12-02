@@ -5,8 +5,7 @@ WORKDIR /src/CanDoItAll.Ledger
 
 COPY . .
 RUN dotnet restore "examples/CanDoItAll.Ledger.AccountApp/CanDoItAll.Ledger.AccountApp.csproj" \
-    /m:1 \
-    /p:EnableBusinessObjectIpfsStorage=false
+    /m:1
 
 FROM build AS publish
 RUN dotnet publish "examples/CanDoItAll.Ledger.AccountApp/CanDoItAll.Ledger.AccountApp.csproj" \
@@ -14,8 +13,7 @@ RUN dotnet publish "examples/CanDoItAll.Ledger.AccountApp/CanDoItAll.Ledger.Acco
     --no-restore \
     /m:1 \
     --output /app/publish \
-    /p:UseAppHost=false \
-    /p:EnableBusinessObjectIpfsStorage=false
+    /p:UseAppHost=false
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS final
 COPY --chown=101:101 docker/accountapp/nginx.conf /etc/nginx/conf.d/default.conf

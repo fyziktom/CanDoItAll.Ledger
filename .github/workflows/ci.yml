@@ -66,6 +66,8 @@ jobs:
           -p:GeneratePackageOnBuild=false
 
       - name: Run unit and integration tests
+        env:
+          CANDOITALL_LEDGER_TEST_CONNECTION: "Host=localhost;Port=5432;Database=postgres;Username=cdaledger;Password=cdaledger"
         run: >-
           dotnet test tests/CanDoItAll.Ledger.Tests/CanDoItAll.Ledger.Tests.csproj
           --configuration Release

@@ -141,13 +141,14 @@ public sealed class PostgreSqlMigrationTests
 
         public static async Task<PostgreSqlMigrationDatabase?> TryCreateAsync(string suffix)
         {
-            string configured = Environment.GetEnvironmentVariable(TestConnectionEnvironmentVariable)
+            string? requested = Environment.GetEnvironmentVariable(TestConnectionEnvironmentVariable);
+            string configured = requested
                 ?? "Host=localhost;Port=5432;Database=postgres;Username=cdaledger;Password=cdaledger;Timeout=2;Command Timeout=5";
             try
             {
                 return await CreateAsync(suffix, configured);
             }
-            catch (Exception ex) when (ex is NpgsqlException or TimeoutException)
+            catch (Exception ex) when (requested is null && ex is (NpgsqlException or TimeoutException))
             {
                 return null;
             }

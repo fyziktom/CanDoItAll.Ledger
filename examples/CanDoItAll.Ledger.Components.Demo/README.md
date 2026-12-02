@@ -4,7 +4,7 @@ Interactive catalog for the reusable Ledger and BusinessObject user-interface
 components.
 
 The demo exercises transaction, account, node, ownership, commerce, content,
-and business-object surfaces using the published CanDoItAll component packages.
+and business-object surfaces using the Components revision pinned in this repository.
 It is useful for visual review, integration smoke tests, and component contract
 development.
 

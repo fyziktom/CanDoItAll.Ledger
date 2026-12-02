@@ -5,8 +5,7 @@ WORKDIR /src/CanDoItAll.Ledger
 
 COPY . .
 RUN dotnet restore "tools/CanDoItAll.Ledger.DemoSeeder/CanDoItAll.Ledger.DemoSeeder.csproj" \
-    /m:1 \
-    /p:EnableBusinessObjectIpfsStorage=false
+    /m:1
 
 FROM build AS publish
 RUN dotnet publish "tools/CanDoItAll.Ledger.DemoSeeder/CanDoItAll.Ledger.DemoSeeder.csproj" \
@@ -14,8 +13,7 @@ RUN dotnet publish "tools/CanDoItAll.Ledger.DemoSeeder/CanDoItAll.Ledger.DemoSee
     --no-restore \
     /m:1 \
     --output /app/publish \
-    /p:UseAppHost=false \
-    /p:EnableBusinessObjectIpfsStorage=false
+    /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/runtime:10.0.15 AS final
 WORKDIR /app

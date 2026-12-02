@@ -1,4 +1,3 @@
-#if BUSINESS_OBJECT_IPFS
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -119,4 +118,3 @@ public sealed class IpfsBusinessObjectDataStorageDriver(
             : 0;
     }
 }
-#endif

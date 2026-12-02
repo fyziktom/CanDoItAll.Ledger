@@ -87,14 +87,14 @@ public sealed class PostgreSqlLedgerStoreTests
                             0,
                             Ops,
                             Amount.Zero,
-                            new TokenTransfer(new TokenId("CDA-ACCESS"), Amount.FromInt64(3)),
+                            new TokenTransfer(new TokenId("CDA-ACCESS"), Amount.FromInt64(1)),
                             new BusinessObjectRef(new BusinessObjectId("bo_ops_settings"), 1, BusinessObjectOperation.Create, settingsData.DataHash!.Value)),
-                        new TransactionOutput(1, Treasury, Amount.Zero, new TokenTransfer(new TokenId("CDA-ACCESS"), Amount.FromInt64(7)))
+                        new TransactionOutput(1, Treasury, Amount.Zero, new TokenTransfer(new TokenId("CDA-ACCESS"), Amount.FromInt64(9)))
                     },
                     settingsData),
                     hasher),
                 CancellationToken.None);
-            Assert.True(transfer.Accepted);
+            Assert.True(transfer.Accepted, string.Join(", ", transfer.Errors));
 
             LedgerTransaction? storedTransfer = await store.GetTransactionAsync(LedgerId, null, transfer.TxId!.Value, CancellationToken.None);
             Assert.NotNull(storedTransfer);
@@ -103,8 +103,8 @@ public sealed class PostgreSqlLedgerStoreTests
             await using LedgerDbContext verifyDb = await factory.CreateDbContextAsync(CancellationToken.None);
             Assert.Contains(verifyDb.Transactions, x => x.TxId == transfer.TxId!.Value.Value && x.DataItemType == (int)TransactionDataItemType.AccountSettings);
             Assert.Contains(verifyDb.SpentOutputs, x => x.SpentInTxId == transfer.TxId!.Value.Value && x.Address == Treasury.Value);
-            Assert.Contains(verifyDb.UnspentOutputs, x => x.TxId == transfer.TxId!.Value.Value && x.Address == Ops.Value && x.TokenId == "CDA-ACCESS" && x.TokenAmount == 3m);
-            Assert.Contains(verifyDb.UnspentOutputs, x => x.TxId == transfer.TxId!.Value.Value && x.Address == Treasury.Value && x.TokenId == "CDA-ACCESS" && x.TokenAmount == 7m);
+            Assert.Contains(verifyDb.UnspentOutputs, x => x.TxId == transfer.TxId!.Value.Value && x.Address == Ops.Value && x.TokenId == "CDA-ACCESS" && x.TokenAmount == 1m);
+            Assert.Contains(verifyDb.UnspentOutputs, x => x.TxId == transfer.TxId!.Value.Value && x.Address == Treasury.Value && x.TokenId == "CDA-ACCESS" && x.TokenAmount == 9m);
         }
         finally
         {
@@ -188,7 +188,7 @@ public sealed class PostgreSqlLedgerStoreTests
                 executorA.SubmitAsync(first, CancellationToken.None),
                 executorB.SubmitAsync(second, CancellationToken.None));
 
-            Assert.Equal(1, results.Count(x => x.Accepted));
+            Assert.True(results.Count(x => x.Accepted) == 1, string.Join(", ", results.SelectMany(x => x.Errors)));
             LedgerSubmitResult rejected = Assert.Single(results, x => !x.Accepted);
             Assert.Contains(rejected.Errors, x => x.Code == ValidationErrorCodes.SpentInput || x.Code == ValidationErrorCodes.UnknownInput);
         }
@@ -235,18 +235,34 @@ public sealed class PostgreSqlLedgerStoreTests
                     Array.Empty<TransactionInput>(),
                     new[]
                     {
-                        new TransactionOutput(0, Treasury, Amount.FromInt64(100)),
-                        new TransactionOutput(1, Treasury, Amount.FromInt64(100))
+                        new TransactionOutput(0, Treasury, Amount.Zero, new TokenTransfer(PermissionTokenAuthority.PermissionTokenId, Amount.FromInt64(1))),
+                        new TransactionOutput(1, Treasury, Amount.Zero, new TokenTransfer(PermissionTokenAuthority.PermissionTokenId, Amount.FromInt64(1)))
                     },
                     null),
                 CancellationToken.None);
             Assert.True(genesis.Accepted, string.Join("; ", genesis.Errors));
 
+            var grant = new PermissionGrant(PermissionTokenAuthority.MintNewTokenTypeAction, "ops.energy", false);
+            TransactionData permissionData = PermissionTokenAuthority.CreateData(grant);
+            async Task<OutPoint> IssueMintPermissionAsync(int index) {
+                var source = new OutPoint(genesis.TxId!.Value, index);
+                var lineage = PermissionTokenAuthority.CreatePermissionLineageKey(grant.Action, grant.Namespace, $"parallel-{index}");
+                var output = new TransactionOutput(0, Treasury, Amount.Zero,
+                    new TokenTransfer(PermissionTokenAuthority.PermissionTokenId, Amount.FromInt64(1)),
+                    new BusinessObjectRef(lineage, 1, BusinessObjectOperation.Create, permissionData.DataHash!.Value));
+                var issue = new LedgerTransaction(LedgerId, null, 1, TransactionKind.BusinessObject, SigningMode.Independent,
+                    timeProvider.UtcNow, [new TransactionInput(0, source, Treasury, SignatureBundle.Empty)], [output], permissionData);
+                LedgerSubmitResult result = await seedExecutor.SubmitAsync(Sign(issue, hasher), CancellationToken.None);
+                Assert.True(result.Accepted, string.Join(", ", result.Errors));
+                return new OutPoint(result.TxId!.Value, 0);
+            }
+
             var tokenId = new TokenId("ops.energy.kwh");
+            OutPoint firstPermission = await IssueMintPermissionAsync(0);
+            OutPoint secondPermission = await IssueMintPermissionAsync(1);
             timeProvider.Advance(TimeSpan.FromMinutes(1));
-            LedgerTransaction first = Sign(CreateTokenMint(timeProvider.UtcNow, new OutPoint(genesis.TxId!.Value, 0), tokenId), hasher);
-            timeProvider.Advance(TimeSpan.FromMinutes(1));
-            LedgerTransaction second = Sign(CreateTokenMint(timeProvider.UtcNow, new OutPoint(genesis.TxId!.Value, 1), tokenId), hasher);
+            LedgerTransaction first = Sign(CreateTokenMint(timeProvider.UtcNow, firstPermission, tokenId), hasher);
+            LedgerTransaction second = Sign(CreateTokenMint(timeProvider.UtcNow, secondPermission, tokenId), hasher);
 
             LedgerExecutor executorA = CreateExecutor(factory, hasher, timeProvider);
             LedgerExecutor executorB = CreateExecutor(factory, hasher, timeProvider);
@@ -254,7 +270,7 @@ public sealed class PostgreSqlLedgerStoreTests
                 executorA.SubmitAsync(first, CancellationToken.None),
                 executorB.SubmitAsync(second, CancellationToken.None));
 
-            Assert.Equal(1, results.Count(x => x.Accepted));
+            Assert.True(results.Count(x => x.Accepted) == 1, string.Join(", ", results.SelectMany(x => x.Errors)));
             LedgerSubmitResult rejected = Assert.Single(results, x => !x.Accepted);
             Assert.Contains(rejected.Errors, x => x.Code == ValidationErrorCodes.DuplicateTokenType);
 
@@ -272,7 +288,8 @@ public sealed class PostgreSqlLedgerStoreTests
         string? configuredConnectionString = Environment.GetEnvironmentVariable(TestConnectionEnvironmentVariable);
         if (!string.IsNullOrWhiteSpace(configuredConnectionString))
         {
-            return configuredConnectionString;
+            var configured = new NpgsqlConnectionStringBuilder(configuredConnectionString) { Database = databaseName };
+            return configured.ConnectionString;
         }
 
         var testConnection = new NpgsqlConnectionStringBuilder
@@ -317,7 +334,7 @@ public sealed class PostgreSqlLedgerStoreTests
             await setupDb.Database.EnsureCreatedAsync();
             return true;
         }
-        catch (Exception ex) when (IsPostgreSqlUnavailable(ex))
+        catch (Exception ex) when (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(TestConnectionEnvironmentVariable)) && IsPostgreSqlUnavailable(ex))
         {
             return false;
         }
@@ -364,7 +381,8 @@ public sealed class PostgreSqlLedgerStoreTests
             new SignaturePayloadBuilder(hasher),
             new TestAdminSigner(),
             timeProvider,
-            new SignatureProviderRegistry(new ISignatureProvider[] { new TestSignatureProvider() }));
+            new SignatureProviderRegistry(new ISignatureProvider[] { new TestSignatureProvider() }),
+            new TokenCreationPolicy(new TokenCreationPolicyOptions { TreasuryAdminAddress = Treasury }));
 
     private static LedgerTransaction CreateTokenMint(DateTimeOffset timestamp, OutPoint source, TokenId tokenId)
         => new(
