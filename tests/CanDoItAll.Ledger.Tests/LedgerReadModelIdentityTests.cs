@@ -56,6 +56,7 @@ public sealed class LedgerReadModelIdentityTests
     {
         string txId = new('c', 64);
         const int outputIndex = 2;
+        string previousTxId = new('a', 64);
         const string legacyLineage = "bo:image:old-display-name";
         const string dataHash = "current-hash";
         string sourceId = $"{new string('d', 64)}:7";
@@ -64,8 +65,13 @@ public sealed class LedgerReadModelIdentityTests
         await using (LedgerDbContext db = factory.CreateDbContext())
         {
             db.Transactions.Add(Transaction(txId, 2, dataHash, Payload(sourceId)));
-            db.BusinessObjects.Add(CurrentProjection(txId, outputIndex, legacyLineage, dataHash));
-            db.BusinessObjectVersions.Add(Version(txId, outputIndex, legacyLineage, dataHash));
+            BusinessObjectRecord projection = CurrentProjection(txId, outputIndex, legacyLineage, dataHash);
+            projection.CurrentVersion = 2;
+            db.BusinessObjects.Add(projection);
+            BusinessObjectVersionRecord previous = Version(previousTxId, 1, legacyLineage, "previous-hash");
+            BusinessObjectVersionRecord latest = Version(txId, outputIndex, legacyLineage, dataHash);
+            latest.Version = previous.Version + 1;
+            db.BusinessObjectVersions.AddRange(previous, latest);
             await db.SaveChangesAsync();
         }
 
@@ -75,6 +81,14 @@ public sealed class LedgerReadModelIdentityTests
             new LedgerBusinessObjectQuery(Context, ObjectId: canonicalId),
             CancellationToken.None));
 
+        var previousId = new BusinessObjectId($"{previousTxId}:1");
+        Assert.Empty(await service.QueryBusinessObjectHoldingsAsync(
+            new LedgerBusinessObjectQuery(Context, ObjectId: previousId), CancellationToken.None));
+        IReadOnlyList<LedgerBusinessObjectHolding> successors = await service.QueryBusinessObjectHoldingsAsync(
+            new LedgerBusinessObjectQuery(Context) { VersionObjectId = previousId }, CancellationToken.None);
+        Assert.Equal(canonicalId, Assert.Single(successors).ObjectId);
+        Assert.Empty(await service.QueryBusinessObjectHoldingsAsync(
+            new LedgerBusinessObjectQuery(Context) { VersionObjectId = new BusinessObjectId($"{previousTxId}:0") }, CancellationToken.None));
         Assert.Equal(canonicalId, holding.ObjectId);
         Assert.Equal(sourceId, Assert.Single(holding.References!).ObjectId.Value);
 

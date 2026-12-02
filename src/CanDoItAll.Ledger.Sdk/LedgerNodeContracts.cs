@@ -59,7 +59,9 @@ public sealed record LedgerBusinessObjectQueryRequest(
     string? OwnerAddress,
     IReadOnlyDictionary<string, string>? StateProperties,
     int Skip = 0,
-    int Take = 100);
+    int Take = 100) {
+    public string? VersionObjectId { get; init; }
+}
 
 public sealed record LedgerTransactionQueryRequest(
     string? ScenarioId,

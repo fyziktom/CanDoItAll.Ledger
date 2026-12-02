@@ -623,7 +623,7 @@ else
     private string BuyPath
         => Object is null
             ? "/buy-bo"
-            : BuyPathFor(Object.CurrentOutPoint);
+            : BusinessObjectPurchaseLink.PathFor(Object.CurrentOutPoint);
 
     protected override async Task OnParametersSetAsync()
     {
@@ -997,6 +997,4 @@ else
     private static string FormatPrice(decimal amount, string? tokenId)
         => $"{amount.ToString("0.#############################", CultureInfo.InvariantCulture)} {(string.IsNullOrWhiteSpace(tokenId) ? BusinessObjectCommercePayloadBuilder.MainCurrencyCode : tokenId)}";
 
-    private static string BuyPathFor(OutPoint outPoint)
-        => $"/buy-bo/tx/{Uri.EscapeDataString(outPoint.TxId.Value)}/{outPoint.OutputIndex}";
 }

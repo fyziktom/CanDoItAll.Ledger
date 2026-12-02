@@ -125,7 +125,9 @@ public sealed class AccountAppUiSourceContractTests
     {
         string buyBo = ReadRepoFile("examples", "CanDoItAll.Ledger.AccountApp", "Pages", "BuyBo.razor");
 
-        Assert.Contains("BusinessObjectId.FromOutPoint(transaction.TxId, output.OutputIndex)", buyBo, StringComparison.Ordinal);
+        string purchaseLink = ReadRepoFile("src", "CanDoItAll.Ledger.Components", "Services", "BusinessObjectPurchaseLink.cs");
+        Assert.Contains("new OutPoint(transaction.TxId, output.OutputIndex)", buyBo, StringComparison.Ordinal);
+        Assert.Contains("BusinessObjectId.FromOutPoint(source.TxId, source.OutputIndex)", purchaseLink, StringComparison.Ordinal);
         Assert.Contains("objectId.IsCanonicalOutPointId()", buyBo, StringComparison.Ordinal);
         Assert.Contains("purchaseResult.ResultBusinessObjectId", buyBo, StringComparison.Ordinal);
         Assert.Contains("$\"bo-commerce://payment/request/{paymentRequestId}\"", buyBo, StringComparison.Ordinal);

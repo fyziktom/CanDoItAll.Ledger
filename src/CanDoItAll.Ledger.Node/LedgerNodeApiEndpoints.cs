@@ -569,7 +569,7 @@ public static partial class LedgerNodeHost
             ownerAddress,
             request.StateProperties,
             request.Skip,
-            request.Take);
+            request.Take) { VersionObjectId = ToCanonicalBusinessObjectId(request.VersionObjectId) };
     }
 
     private static LedgerTransactionQuery CreateLedgerTransactionQuery(

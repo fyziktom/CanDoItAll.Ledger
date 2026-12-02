@@ -119,6 +119,11 @@ public sealed class LedgerClientTests
             CancellationToken.None);
         Assert.NotNull(currentSettings);
         Assert.Equal(Bob, currentSettings.OwnerAddress);
+        LedgerBusinessObjectHolding? updated = await client.GetBusinessObjectAsync(
+            new LedgerBusinessObjectQuery(Context) { VersionObjectId = createdObjectId }, CancellationToken.None);
+        Assert.Equal(transferredObjectId, updated?.ObjectId);
+        Assert.Null(await client.GetBusinessObjectAsync(
+            new LedgerBusinessObjectQuery(Context, ObjectId: createdObjectId), CancellationToken.None));
         Assert.Equal("settings", currentSettings.ObjectType);
         Assert.Equal("{\"theme\":\"sdk\"}", currentSettings.StateJson);
 

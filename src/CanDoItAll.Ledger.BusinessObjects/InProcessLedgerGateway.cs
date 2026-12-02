@@ -153,8 +153,12 @@ public sealed class InProcessLedgerGateway(
         cancellationToken.ThrowIfCancellationRequested();
         lock (gate)
         {
+            BusinessObjectLineageKey? versionLineage = query.VersionObjectId is { } versionId
+                ? ResolveLineageKey(query.Context, versionId)
+                : null;
             IReadOnlyList<LedgerBusinessObjectHolding> holdings = businessObjectHoldings.Values
                 .Where(x => x.Context == query.Context)
+                .Where(x => query.VersionObjectId is null || x.LineageKey == versionLineage)
                 .Select(x => x.Holding)
                 .Where(x => Matches(query, x))
                 .OrderBy(x => x.ObjectType, StringComparer.Ordinal)
@@ -238,6 +242,7 @@ public sealed class InProcessLedgerGateway(
                 businessObjectHoldings[key] = new ProjectedBusinessObjectHolding(
                     new LedgerAccountContext(transaction.LedgerId, transaction.ScenarioId),
                     output.Address,
+                    output.BusinessObject.LineageKey,
                     CreateBusinessObjectHolding(transaction, output, outPoint, consumedHoldings));
             }
         }
@@ -421,5 +426,6 @@ public sealed class InProcessLedgerGateway(
     private sealed record ProjectedBusinessObjectHolding(
         LedgerAccountContext Context,
         Address Address,
+        BusinessObjectLineageKey LineageKey,
         LedgerBusinessObjectHolding Holding);
 }

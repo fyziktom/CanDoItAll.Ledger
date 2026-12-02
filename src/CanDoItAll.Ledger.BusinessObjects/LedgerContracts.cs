@@ -15,7 +15,9 @@ public sealed record LedgerBusinessObjectQuery(
     Address? OwnerAddress = null,
     IReadOnlyDictionary<string, string>? StateProperties = null,
     int Skip = 0,
-    int Take = 100);
+    int Take = 100) {
+    public BusinessObjectId? VersionObjectId { get; init; }
+}
 
 public sealed record LedgerTransactionQuery(
     LedgerAccountContext Context,

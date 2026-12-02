@@ -336,6 +336,15 @@ public sealed class LedgerReadModelService(IDbContextFactory<LedgerDbContext> db
                 && x.CurrentOutPointIndex == currentOutputIndex);
         }
 
+        if (query.VersionObjectId is { } versionId) {
+            OutPoint version = versionId.RequireOutPoint();
+            IQueryable<string> lineages = db.BusinessObjectVersions
+                .Where(row => row.LedgerId == query.Context.LedgerId.Value && row.ScenarioId == scenarioValue
+                    && row.OutPointTxId == version.TxId.Value && row.OutPointIndex == version.OutputIndex)
+                .Select(row => row.ObjectId);
+            current = current.Where(row => lineages.Contains(row.ObjectId));
+        }
+
         if (!string.IsNullOrWhiteSpace(query.ObjectType))
         {
             current = current.Where(x => x.ObjectType == query.ObjectType);

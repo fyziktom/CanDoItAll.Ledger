@@ -211,9 +211,7 @@
         purchaseResult = null;
         try
         {
-            targetHolding = string.IsNullOrWhiteSpace(TransactionHash)
-                ? await LoadHoldingByObjectIdAsync()
-                : await LoadHoldingByTransactionAsync();
+            targetHolding = await LoadLinkedHoldingAsync();
             if (targetHolding is null)
             {
                 throw new InvalidOperationException("The requested BusinessObject was not found.");
@@ -255,58 +253,32 @@
         }
     }
 
-    private async Task<LedgerBusinessObjectHolding?> LoadHoldingByObjectIdAsync()
-    {
-        if (string.IsNullOrWhiteSpace(ObjectId))
-        {
-            throw new InvalidOperationException("BusinessObject id or transaction hash is required.");
+    private async Task<LedgerBusinessObjectHolding?> LoadLinkedHoldingAsync() {
+        TxId txId;
+        int? index = OutputIndex;
+        if (string.IsNullOrWhiteSpace(TransactionHash)) {
+            var objectId = new BusinessObjectId(Uri.UnescapeDataString(ObjectId ?? string.Empty).Trim());
+            if (!objectId.IsCanonicalOutPointId()) {
+                throw new InvalidOperationException("BusinessObject id must identify a confirmed transaction output.");
+            }
+            OutPoint source = objectId.RequireOutPoint();
+            txId = source.TxId;
+            index = source.OutputIndex;
+        } else {
+            txId = new TxId(Uri.UnescapeDataString(TransactionHash));
         }
 
-        var objectId = new BusinessObjectId(Uri.UnescapeDataString(ObjectId).Trim());
-        if (!objectId.IsCanonicalOutPointId())
-        {
-            throw new InvalidOperationException(
-                "BusinessObject id must be a confirmed UTXO id in '64-character transaction-hash:output-index' format.");
-        }
-
-        return await LedgerReadClient.GetBusinessObjectAsync(
-            new LedgerBusinessObjectQuery(Context, ObjectId: objectId),
-            CancellationToken.None);
+        LedgerTransactionSummary transaction = await LedgerReadClient.GetTransactionAsync(
+            Context, txId, includeData: false, CancellationToken.None)
+            ?? throw new InvalidOperationException("The requested BusinessObject transaction was not found.");
+        LedgerTransactionOutputSummary output = ResolveBusinessObjectOutput(transaction, index);
+        return await BusinessObjectPurchaseLink.ResolveAsync(
+            LedgerReadClient, Context, new OutPoint(transaction.TxId, output.OutputIndex), output.Address, CancellationToken.None);
     }
 
-    private async Task<LedgerBusinessObjectHolding?> LoadHoldingByTransactionAsync()
+    private static LedgerTransactionOutputSummary ResolveBusinessObjectOutput(LedgerTransactionSummary transaction, int? index)
     {
-        string txHash = Uri.UnescapeDataString(TransactionHash ?? string.Empty);
-        if (string.IsNullOrWhiteSpace(txHash))
-        {
-            throw new InvalidOperationException("Transaction hash is required.");
-        }
-
-        LedgerTransactionSummary? transaction = await LedgerReadClient.GetTransactionAsync(
-            Context,
-            new TxId(txHash),
-            includeData: true,
-            CancellationToken.None);
-        if (transaction is null)
-        {
-            throw new InvalidOperationException("The requested BusinessObject transaction was not found.");
-        }
-
-        LedgerTransactionOutputSummary output = ResolveBusinessObjectOutput(transaction);
-        if (!output.HasBusinessObject)
-        {
-            throw new InvalidOperationException("The requested transaction output does not contain a BusinessObject.");
-        }
-        BusinessObjectId objectId = BusinessObjectId.FromOutPoint(transaction.TxId, output.OutputIndex);
-
-        return await LedgerReadClient.GetBusinessObjectAsync(
-            new LedgerBusinessObjectQuery(Context, ObjectId: objectId),
-            CancellationToken.None);
-    }
-
-    private LedgerTransactionOutputSummary ResolveBusinessObjectOutput(LedgerTransactionSummary transaction)
-    {
-        if (OutputIndex is int outputIndex)
+        if (index is int outputIndex)
         {
             LedgerTransactionOutputSummary? output = transaction.Outputs
                 .FirstOrDefault(item => item.OutputIndex == outputIndex);

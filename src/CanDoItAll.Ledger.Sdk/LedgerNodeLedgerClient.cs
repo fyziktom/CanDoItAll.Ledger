@@ -228,7 +228,7 @@ public sealed class LedgerNodeLedgerClient : ILedgerGateway, ILedgerReadClient, 
             query.OwnerAddress?.Value,
             query.StateProperties,
             query.Skip,
-            query.Take);
+            query.Take) { VersionObjectId = query.VersionObjectId?.Value };
 
         List<LedgerBusinessObjectHolding> holdings = await PostRequiredAsync<LedgerBusinessObjectQueryRequest, List<LedgerBusinessObjectHolding>>(
             BuildLedgerPath(query.Context, "business-objects/query", includeScenario: false),

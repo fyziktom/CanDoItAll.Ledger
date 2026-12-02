@@ -153,6 +153,12 @@ They are available at:
 An account created on one port does not automatically exist on another. Use an
 encrypted export/import when the same account must move between origins.
 
+### Verify a sale between the two WASM accounts
+
+Create a post with an image and a PDF in Alice's gallery. Open its details, set an original sale price and copy the purchase link. Open that link on Bob's app origin, unlock his account and confirm the payment. Refresh Alice's workspace to process the sale. Bob's gallery should show the original post with both attachment CIDs, and its previous purchase link should no longer accept a payment.
+
+The purchase URL identifies the confirmed transaction output used to publish the offer. Publishing spends that output. The node's business-object query supports an optional `versionObjectId` to read the current holding for a confirmed historical version. The purchase page checks that the seller and active offer still advertise that link. An `objectId` query continues to select an exact current output.
+
 ## 7. Connect A Driver
 
 The versioned API base is:
