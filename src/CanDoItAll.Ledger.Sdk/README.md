@@ -42,7 +42,9 @@ NodeBootstrapInfo bootstrap =
     await node.GetBootstrapInfoAsync(CancellationToken.None);
 ```
 
-The default API base path is `api/v1`.
+The default API base path is `api/v1`. For a business-object query, `ObjectId`
+selects the current output. Set `VersionObjectId` when locating the current
+holding from a previously confirmed output in its history.
 
 ## Register With Dependency Injection
 

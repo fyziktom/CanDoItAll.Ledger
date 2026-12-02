@@ -20,13 +20,13 @@ The Ledger is one foundation within the wider CanDoItAll ecosystem:
 
 | Integration | Boundary |
 | --- | --- |
-| CanDoItAll Components | Published UI packages provide shared presentation primitives; Ledger owns finance-specific components and workflows |
+| CanDoItAll Components | The pinned Components submodule provides shared presentation primitives; Ledger owns finance-specific components and workflows |
 | CanDoItAll IPFS | Published IPFS packages provide content-addressed storage capabilities; Ledger stores content identities and transaction evidence |
 | Agent and project applications | Applications decide when to propose actions; Ledger decides whether submitted transactions satisfy Ledger contracts |
 | Finance-oriented products | Products add domain workflows, approvals, reporting, and compliance around confirmed Ledger facts |
 
-Normal builds consume Components and IPFS from NuGet.org. Product projects must
-not depend on sibling source paths or unpublished local feeds.
+Source builds use the Components Git submodule and the published IPFS engine.
+Packed Ledger UI libraries declare the corresponding Components NuGet dependencies.
 
 ## What The Ledger Does Not Own
 

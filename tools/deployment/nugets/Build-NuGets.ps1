@@ -48,9 +48,14 @@ function Invoke-DotNetCommand {
         [string]$Description
     )
 
-    & dotnet @Arguments
-    if ($LASTEXITCODE -ne 0) {
-        throw "$Description failed with exit code $LASTEXITCODE."
+    Push-Location -LiteralPath $repositoryRoot
+    try {
+        & dotnet @Arguments
+        if ($LASTEXITCODE -ne 0) {
+            throw "$Description failed with exit code $LASTEXITCODE."
+        }
+    } finally {
+        Pop-Location
     }
 }
 
@@ -71,7 +76,7 @@ $packageProjects = @(
     'src\CanDoItAll.Ledger.Storage.InMemory\CanDoItAll.Ledger.Storage.InMemory.csproj'
 ) | ForEach-Object { Join-Path $repositoryRoot $_ }
 
-$requiredPaths = @($solutionPath, $testProject) + $packageProjects
+$requiredPaths = @($solutionPath, $testProject, (Join-Path $repositoryRoot 'global.json')) + $packageProjects
 foreach ($requiredPath in $requiredPaths) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
         throw "Required packaging input was not found: '$requiredPath'."
@@ -102,9 +107,12 @@ if (-not $versionWasOverridden) {
     }
     $effectiveVersion = $versionNode.InnerText.Trim()
 }
+if ($effectiveVersion -notmatch '^\d+(?:\.\d+){0,3}(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
+    throw "Invalid package version '$effectiveVersion'."
+}
 $msbuildProperties = @()
 if ($versionWasOverridden) {
-    $msbuildProperties += "-p:Version=$effectiveVersion"
+    $msbuildProperties += "-p:CanDoItAllPackageVersion=$effectiveVersion"
 }
 
 if (-not $OutputDirectory) {

@@ -4,7 +4,7 @@
     <IsPackable>true</IsPackable>
     <AssemblyName>CanDoItAll.Ledger.Components</AssemblyName>
     <RootNamespace>CanDoItAll.Ledger.Components</RootNamespace>
-    <Description>Reusable Blazor components and workspaces for ledger accounts, transactions, business objects, analytics, and node operations.</Description>
+    <Description>Blazor account workspaces, transaction inspectors, shared purchase links, and business-object galleries for WebAssembly and server-hosted CanDoItAll Ledger applications.</Description>
     <PackageTags>candoitall;ledger;blazor;components;accounts;finance</PackageTags>
   </PropertyGroup>
 

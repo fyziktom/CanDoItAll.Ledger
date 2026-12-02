@@ -30,6 +30,7 @@ proves the validator rejects them. It does not modify product source.
 ## Direct .NET Lane
 
 ```powershell
+git submodule update --init --recursive
 dotnet restore CanDoItAll.Ledger.slnx --configfile NuGet.config
 dotnet build CanDoItAll.Ledger.slnx --configuration Release --no-restore
 dotnet test tests\CanDoItAll.Ledger.Tests\CanDoItAll.Ledger.Tests.csproj `
@@ -55,7 +56,7 @@ model used by developers.
 The workflow has an explicit dependency:
 
 1. start a disposable PostgreSQL service, restore, Release-build, and run the
-   Ledger unit and integration test project;
+   Ledger unit and integration test project, then pack the 11 public libraries and upload the CI artifact;
 2. only after tests pass, build the Node and AccountApp images;
 3. start PostgreSQL, Node, and AccountApp with those exact local image tags;
 4. probe Node liveness, the AccountApp root, and the AccountApp-to-Node proxy;
@@ -72,7 +73,19 @@ explicitly authorized release action.
 ```
 
 This restores, builds, tests, and packs the explicit public package allowlist.
-It writes packages under ignored `artifacts/` and rejects Simulator projects.
+The default Ledger package version is defined by `CanDoItAllPackageVersion`
+in `Directory.Build.props`. Override it for a candidate with
+`-Version 0.1.19-rc.1`. The adapter uses the SDK pinned in this repository and
+writes to `artifacts/packages/<version>_<timestamp>` or an exact
+`-OutputDirectory`. The CI run attaches the same package set as `ledger-packages`.
+
+Before publishing, inspect the `.nuspec` in `CanDoItAll.Ledger.Components`.
+Its four UI dependencies must be available on the consumer's feed at the
+versions produced by the Components submodule. For this revision, publish
+`CanDoItAll.Components.BaseLib`, `CanDoItAll.Components.Charts`,
+`CanDoItAll.Components.Mermaid` and `CanDoItAll.Components.QRCode` at 0.3.0
+(or a compatible later version) before releasing the Ledger packages.
+A Ledger version override applies only to Ledger-owned packages.
 
 ## Runtime Evidence
 

@@ -34,7 +34,7 @@ Load the required styles in the document head:
 
 ```html
 <link rel="stylesheet"
-      href="_content/CanDoItAll.Components.BaseLib/css/material-icons.css" />
+      href="_content/CanDoItAll.Components.BaseLib/css/material-symbols.css" />
 <link rel="stylesheet"
       href="_content/CanDoItAll.Components.BaseLib/css/output.css" />
 <link rel="stylesheet"

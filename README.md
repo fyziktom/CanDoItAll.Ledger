@@ -23,8 +23,6 @@ an audit trail. A work-in-progress Simulator explores how planned project
 financials can later be compared with confirmed ledger activity for analysis and
 forecasting.
 
-Run `git submodule update --init` after cloning or pulling to restore the Components revision used by the WASM and server hosts.
-
 ## Why A Ledger
 
 Agents can act quickly and across many systems. Expense control needs stronger
@@ -56,13 +54,13 @@ replace accounting, tax, legal, compliance, or human approval obligations.
 | Local learning and integration hosts | `examples/` |
 | Experimental project-finance simulation | `CanDoItAll.Ledger.Simulator*` |
 
-Published CanDoItAll Components and IPFS packages are consumed from NuGet.org.
-The repository does not require sibling source checkouts to build its normal
-solution or Docker images.
+The WASM and server hosts build against the Components revision pinned in
+`vendor/CanDoItAll.Components`. The optional IPFS host restores
+`CanDoItAll.IPFS.Engine` from NuGet.org.
 
 ## Requirements
 
-- .NET SDK selected by `global.json`
+- .NET SDK selected by `global.json` (10.0.403 with latest patch roll-forward)
 - Docker Desktop or another Docker Compose implementation for the container lane
 - PowerShell 7 recommended for repository tooling
 
@@ -71,6 +69,7 @@ solution or Docker images.
 Run from the repository root:
 
 ```powershell
+git submodule update --init --recursive
 dotnet restore CanDoItAll.Ledger.slnx --configfile NuGet.config
 dotnet build CanDoItAll.Ledger.slnx --configuration Release --no-restore
 dotnet test tests\CanDoItAll.Ledger.Tests\CanDoItAll.Ledger.Tests.csproj `
@@ -159,13 +158,15 @@ Build and test the public Ledger package allowlist without publishing:
 .\tools\deployment\nugets\Build-NuGets.ps1
 ```
 
-Packages are written under ignored `artifacts/`. The allowlist contains the
+Each run creates an ignored `artifacts/packages/<version>_<timestamp>` directory. The allowlist contains the
 Ledger runtime, SDK, persistence, cryptography, rules, storage, business-object,
 and component libraries. `CanDoItAll.Ledger.Simulation.*` and
 `CanDoItAll.Ledger.Simulator*` remain non-packable while their contracts evolve.
 
 Each NuGet embeds the README owned by its project. The package build also runs
-the solution build and Ledger test suite before packing.
+the solution build and Ledger test suite before packing. See the
+[package release checklist](docs/operations/local-build-test-audit.md#nuget-packaging)
+for feed dependencies and version overrides.
 
 ## Documentation
 

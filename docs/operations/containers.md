@@ -58,9 +58,8 @@ They publish ports `5082` and `5083`. Each port has a separate browser
 IndexedDB boundary.
 
 `Test-Docker.ps1 -RunBuildChecks` validates every service and profile through
-the resolved Compose build model. Application Dockerfiles restore published
-CanDoItAll dependencies from NuGet.org and do not require sibling repository
-build contexts.
+the resolved Compose build model. Initialize the Components submodule before building the images. The Dockerfiles
+use this source in the repository context and restore NuGet dependencies from NuGet.org.
 
 For account creation, funding, backup, and import, follow
 [Node And AccountApp First Setup](../getting-started/node-and-account-app.md).

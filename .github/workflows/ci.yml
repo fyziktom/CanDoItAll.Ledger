@@ -54,26 +54,18 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Restore
-        run: dotnet restore CanDoItAll.Ledger.slnx --configfile NuGet.config
-
-      - name: Build
-        run: >-
-          dotnet build CanDoItAll.Ledger.slnx
-          --configuration Release
-          --no-restore
-          -p:ContinuousIntegrationBuild=true
-          -p:GeneratePackageOnBuild=false
-
-      - name: Run unit and integration tests
+      - name: Build, test, and pack public Ledger packages
         env:
           CANDOITALL_LEDGER_TEST_CONNECTION: "Host=localhost;Port=5432;Database=postgres;Username=cdaledger;Password=cdaledger"
-        run: >-
-          dotnet test tests/CanDoItAll.Ledger.Tests/CanDoItAll.Ledger.Tests.csproj
-          --configuration Release
-          --no-build
-          --no-restore
-          --logger "console;verbosity=normal"
+        shell: pwsh
+        run: ./tools/deployment/nugets/Build-NuGets.ps1 -OutputDirectory artifacts/packages/ci
+
+      - name: Upload candidate packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledger-packages
+          path: artifacts/packages/ci/*.nupkg
+          if-no-files-found: error
 
   containers:
     name: Build and smoke containers

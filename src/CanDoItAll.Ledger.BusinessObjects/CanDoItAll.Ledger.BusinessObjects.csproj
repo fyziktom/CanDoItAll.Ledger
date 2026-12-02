@@ -4,7 +4,7 @@
     <IsPackable>true</IsPackable>
     <AssemblyName>CanDoItAll.Ledger.BusinessObjects</AssemblyName>
     <RootNamespace>CanDoItAll.Ledger.BusinessObjects</RootNamespace>
-    <Description>Account, business-object, rule, commerce, secure-messaging, and transaction-building services for CanDoItAll Ledger.</Description>
+    <Description>Account and business-object services for CanDoItAll Ledger, including signed transactions, sales, secure messaging, and HTTP IPFS attachments.</Description>
     <PackageTags>candoitall;ledger;business-objects;accounts;transactions;finance</PackageTags>
   </PropertyGroup>
   <ItemGroup>

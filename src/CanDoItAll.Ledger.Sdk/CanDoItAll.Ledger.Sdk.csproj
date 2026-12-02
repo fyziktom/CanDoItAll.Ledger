@@ -4,7 +4,7 @@
     <IsPackable>true</IsPackable>
     <AssemblyName>CanDoItAll.Ledger.Sdk</AssemblyName>
     <RootNamespace>CanDoItAll.Ledger.Sdk</RootNamespace>
-    <Description>Typed node client and dependency-injection integration for CanDoItAll Ledger account and transaction workflows.</Description>
+    <Description>Typed .NET client and dependency injection for CanDoItAll Ledger node health, accounts, signed transactions, and business-object history.</Description>
     <PackageTags>candoitall;ledger;sdk;client;transactions;finance</PackageTags>
   </PropertyGroup>
   <ItemGroup>
