@@ -220,7 +220,7 @@
                                         {
                                             <FormField Text="Ticket count">
                                                 <input type="number"
-                                                       class="rz-numeric min-w-0 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"
+                                                       class="form-input ui-input ui-input--outlined min-w-0 w-full"
                                                        min="1"
                                                        max="@MaxTicketMultimintCount"
                                                        value="@ticketMultimintCount"
@@ -332,7 +332,7 @@
                                         else if (IsDateTimeField(field))
                                         {
                                             <input type="datetime-local"
-                                                   class="rz-input min-w-0 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"
+                                                   class="form-input ui-input ui-input--outlined min-w-0 w-full"
                                                    value="@DateTimeInputValue(field.Key)"
                                                    @onchange="@(args => OnDateTimeFieldChanged(field.Key, args))"
                                                    aria-label="@field.Label"
