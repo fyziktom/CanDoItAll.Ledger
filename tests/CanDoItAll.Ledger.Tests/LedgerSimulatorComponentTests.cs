@@ -23,6 +23,22 @@ public sealed class LedgerSimulatorComponentTests : BunitContext
         Services.AddCanDoItAllBaseLib();
     }
 
+    private static async Task SelectTabAsync<TComponent>(IRenderedComponent<TComponent> component, string tabs, int tabIndex)
+        where TComponent : IComponent {
+        var buttons = $"{tabs} > .cad-tabs__list > button[role='tab']";
+        await component.InvokeAsync(() => component.FindAll(buttons)[tabIndex].ClickAsync(new MouseEventArgs()));
+
+        await component.WaitForAssertionAsync(() => {
+            var selected = component.FindAll(buttons);
+            Assert.Equal("true", selected[tabIndex].GetAttribute("aria-selected"));
+            Assert.Single(selected, button => button.GetAttribute("aria-selected") == "true");
+            var panels = component.FindAll($"{tabs} > .cad-tabs__panels > [role='tabpanel']");
+            Assert.Equal(7, panels.Count);
+            Assert.Equal("false", panels[tabIndex].GetAttribute("aria-hidden"));
+            Assert.Single(panels, panel => panel.GetAttribute("aria-hidden") == "false");
+        });
+    }
+
     [Fact]
     public void SimulationRunRegistryRevision_ChangesOnlyWhenObservableRunStateChanges()
     {
@@ -49,18 +65,8 @@ public sealed class LedgerSimulatorComponentTests : BunitContext
             .Add(x => x.ImportExportService, importExport));
         string markup = component.Markup;
 
-        async Task ClickTabButtonAsync(int tabIndex)
-        {
-            var tabButtons = component.FindAll("[data-testid='simulation-project-tabs'] > .cad-tabs__list > button[role='tab']");
-            await component.InvokeAsync(() => tabButtons[tabIndex].Click());
-            var updatedTabButtons = component.FindAll("[data-testid='simulation-project-tabs'] > .cad-tabs__list > button[role='tab']");
-            Assert.Equal("true", updatedTabButtons[tabIndex].GetAttribute("aria-selected"));
-            Assert.Single(updatedTabButtons, button => button.GetAttribute("aria-selected") == "true");
-            var panels = component.FindAll("[data-testid='simulation-project-tabs'] > .cad-tabs__panels > [role='tabpanel']");
-            Assert.Equal(7, panels.Count);
-            Assert.Equal("false", panels[tabIndex].GetAttribute("aria-hidden"));
-            Assert.Single(panels, panel => panel.GetAttribute("aria-hidden") == "false");
-        }
+        Task ClickTabButtonAsync(int tabIndex) =>
+            SelectTabAsync(component, "[data-testid='simulation-project-tabs']", tabIndex);
 
         Assert.Contains("Project Alpha", markup, StringComparison.Ordinal);
         Assert.Contains("Project Beta", markup, StringComparison.Ordinal);
@@ -470,18 +476,8 @@ public sealed class LedgerSimulatorComponentTests : BunitContext
             .Add(x => x.ConsoleViewModel, LedgerSimulatorSampleData.CreateRunConsole()));
         string markup = component.Markup;
 
-        async Task ClickTabButtonAsync(int tabIndex)
-        {
-            var tabButtons = component.FindAll("[data-testid='simulation-run-observation-tabs'] > .cad-tabs__list > button[role='tab']");
-            await component.InvokeAsync(() => tabButtons[tabIndex].Click());
-            var updatedTabButtons = component.FindAll("[data-testid='simulation-run-observation-tabs'] > .cad-tabs__list > button[role='tab']");
-            Assert.Equal("true", updatedTabButtons[tabIndex].GetAttribute("aria-selected"));
-            Assert.Single(updatedTabButtons, button => button.GetAttribute("aria-selected") == "true");
-            var panels = component.FindAll("[data-testid='simulation-run-observation-tabs'] > .cad-tabs__panels > [role='tabpanel']");
-            Assert.Equal(7, panels.Count);
-            Assert.Equal("false", panels[tabIndex].GetAttribute("aria-hidden"));
-            Assert.Single(panels, panel => panel.GetAttribute("aria-hidden") == "false");
-        }
+        Task ClickTabButtonAsync(int tabIndex) =>
+            SelectTabAsync(component, "[data-testid='simulation-run-observation-tabs']", tabIndex);
 
         Assert.Contains("simulation-run-console-page", markup, StringComparison.Ordinal);
         Assert.Contains("simulation-run-header", markup, StringComparison.Ordinal);
@@ -519,7 +515,7 @@ public sealed class LedgerSimulatorComponentTests : BunitContext
 
         await ClickTabButtonAsync(5);
         Assert.Contains("BO-FX-02", component.Markup, StringComparison.Ordinal);
-        component.Find("input[placeholder='Search issues...']").Input("FX");
+        await component.InvokeAsync(() => component.Find("input[placeholder='Search issues...']").Input("FX"));
 
         await ClickTabButtonAsync(6);
         Assert.Contains("simulation-run-artifacts-tab", component.Markup, StringComparison.Ordinal);
