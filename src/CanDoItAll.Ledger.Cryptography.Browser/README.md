@@ -10,7 +10,7 @@ platform-neutral cryptography and vault contracts from
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - Blazor WebAssembly
 - A secure browser context: HTTPS in deployed environments or trusted localhost
 

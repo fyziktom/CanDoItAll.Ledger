@@ -11,7 +11,7 @@ Ledger node or in-process engine accepts it.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - An `ILedgerGateway` and `ILedgerReadClient` for live account operations
 
 ## Install

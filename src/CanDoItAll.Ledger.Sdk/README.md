@@ -11,7 +11,7 @@ authentication.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - A reachable CanDoItAll Ledger node
 
 ## Install

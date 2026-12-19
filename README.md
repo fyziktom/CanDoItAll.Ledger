@@ -5,7 +5,7 @@
 [![SDK downloads](https://img.shields.io/nuget/dt/CanDoItAll.Ledger.Sdk.svg?logo=nuget&label=SDK%20downloads)](https://www.nuget.org/packages/CanDoItAll.Ledger.Sdk)
 [![Components version](https://img.shields.io/nuget/v/CanDoItAll.Ledger.Components.svg?logo=nuget&label=Components)](https://www.nuget.org/packages/CanDoItAll.Ledger.Components)
 [![Components downloads](https://img.shields.io/nuget/dt/CanDoItAll.Ledger.Components.svg?logo=nuget&label=Components%20downloads)](https://www.nuget.org/packages/CanDoItAll.Ledger.Components)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 CanDoItAll.Ledger is the secure, auditable transaction and financial-state
@@ -60,7 +60,7 @@ The WASM and server hosts build against the Components revision pinned in
 
 ## Requirements
 
-- .NET SDK selected by `global.json` (10.0.403 with latest patch roll-forward)
+- .NET SDK selected by `global.json` (11.0.101 with latest patch roll-forward)
 - Docker Desktop or another Docker Compose implementation for the container lane
 - PowerShell 7 recommended for repository tooling
 

@@ -17,7 +17,7 @@ http://127.0.0.1:8080/
 dotnet add package CanDoItAll.Ledger.Sdk
 ```
 
-All public Ledger packages target .NET 10.
+All public Ledger packages target .NET 11.
 
 ## Direct Client
 

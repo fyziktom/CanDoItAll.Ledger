@@ -9,7 +9,7 @@ account vaults, or compose supported signature providers.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 
 ## Install
 

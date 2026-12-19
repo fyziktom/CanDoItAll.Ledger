@@ -156,7 +156,10 @@ public static class LedgerScenarioQuantities
         decimal quantity = schedule.InitialQuantity;
         if (schedule.MonthlyGrowthRate != 0m)
         {
-            quantity *= (decimal)Math.Pow((double)(1m + schedule.MonthlyGrowthRate), monthsFromStart);
+            decimal growthFactor = 1m + schedule.MonthlyGrowthRate;
+            for (int period = 0; period < monthsFromStart; period++) {
+                quantity *= growthFactor;
+            }
         }
 
         foreach (DemandChangeState change in schedule.DemandChanges.OrderBy(x => x.EffectiveDate))

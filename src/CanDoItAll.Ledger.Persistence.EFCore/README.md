@@ -10,7 +10,7 @@ migrations.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - An EF Core provider when using `AddLedgerEfCoreStores()`
 
 ## Install

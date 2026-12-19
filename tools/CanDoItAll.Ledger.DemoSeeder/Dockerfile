@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /src/CanDoItAll.Ledger
 
 COPY . .
@@ -14,7 +14,7 @@ RUN dotnet publish "tools/CanDoItAll.Ledger.DemoSeeder/CanDoItAll.Ledger.DemoSee
     --output /app/publish \
     /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0.15 AS final
+FROM mcr.microsoft.com/dotnet/runtime:11.0.1 AS final
 WORKDIR /app
 
 ENV DOTNET_EnableDiagnostics=0

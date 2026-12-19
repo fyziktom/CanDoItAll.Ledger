@@ -9,7 +9,7 @@ durability or multi-process coordination.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 
 ## Install
 

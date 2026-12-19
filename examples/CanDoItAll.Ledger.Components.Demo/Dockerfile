@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /src/CanDoItAll.Ledger
 
 COPY . .
@@ -15,7 +15,7 @@ RUN dotnet publish "examples/CanDoItAll.Ledger.Components.Demo/CanDoItAll.Ledger
     --output /app/publish \
     /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS final
 WORKDIR /app
 
 ENV ASPNETCORE_URLS=http://+:8080 \

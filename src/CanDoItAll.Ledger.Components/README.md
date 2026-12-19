@@ -11,7 +11,7 @@ validation, signing, and persistence.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - Blazor Web App or Blazor WebAssembly host
 
 ## Install

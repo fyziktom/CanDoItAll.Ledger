@@ -10,7 +10,7 @@ or persistence provider.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 
 ## Install
 

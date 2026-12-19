@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <IsPackable>true</IsPackable>
     <AssemblyName>CanDoItAll.Ledger.Sdk</AssemblyName>
     <RootNamespace>CanDoItAll.Ledger.Sdk</RootNamespace>
@@ -12,6 +12,5 @@
     <ProjectReference Include="..\CanDoItAll.Ledger.Core\CanDoItAll.Ledger.Core.csproj" />
     <ProjectReference Include="..\CanDoItAll.Ledger.Cryptography\CanDoItAll.Ledger.Cryptography.csproj" />
     <ProjectReference Include="..\CanDoItAll.Ledger.Rules.NCalc\CanDoItAll.Ledger.Rules.NCalc.csproj" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
   </ItemGroup>
 </Project>

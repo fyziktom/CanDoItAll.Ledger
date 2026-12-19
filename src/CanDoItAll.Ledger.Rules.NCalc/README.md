@@ -9,7 +9,7 @@ types and exceptions remain isolated inside the adapter.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 
 ## Install
 

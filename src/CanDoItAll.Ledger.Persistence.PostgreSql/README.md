@@ -10,7 +10,7 @@ schema-audit behavior.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - A supported PostgreSQL server
 - A protected connection string with permission to use the Ledger schema
 

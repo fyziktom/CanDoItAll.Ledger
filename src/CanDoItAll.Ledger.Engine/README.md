@@ -9,7 +9,7 @@ verification of Ledger history.
 
 ## Requirements
 
-- .NET 10
+- .NET 11
 - A store and cryptographic services compatible with
   `CanDoItAll.Ledger.Core`
 
