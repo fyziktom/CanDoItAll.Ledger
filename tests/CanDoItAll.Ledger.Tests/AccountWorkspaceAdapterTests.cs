@@ -1144,6 +1144,7 @@ public sealed class AccountWorkspaceAdapterTests : BunitContext
             });
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class SideMenuTestJsRuntime : IJSRuntime, IJSObjectReference
     {
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args)
