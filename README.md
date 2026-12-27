@@ -56,7 +56,7 @@ replace accounting, tax, legal, compliance, or human approval obligations.
 
 The WASM and server hosts build against the Components revision pinned in
 `vendor/CanDoItAll.Components`. The optional IPFS host restores
-`CanDoItAll.IPFS.Engine` from NuGet.org.
+[`CanDoItAll.IPFS.Engine` 0.43.1](https://www.nuget.org/packages/CanDoItAll.IPFS.Engine/0.43.1) from NuGet.org.
 
 ## Requirements
 
